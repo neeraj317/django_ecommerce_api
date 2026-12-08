@@ -1,0 +1,212 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STYLO – Fashion Store</title>
+<style>
+:root{--ink:#111;--muted:#6b6b6b;--line:#e4e4e4;--bg:#fff;--soft:#f5f4f2;--red:#d4001a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+img{display:block;width:100%;height:100%;object-fit:cover;background:var(--soft)}
+:focus-visible{outline:3px solid #e0a100;outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.promo{background:var(--ink);color:#fff;text-align:center;font-size:.82rem;padding:8px}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:28px;height:64px}
+.logo{font-weight:900;font-size:1.6rem;letter-spacing:.04em;color:var(--red)}
+nav{display:flex;gap:22px;font-size:.95rem}nav a:hover,nav a.on{text-decoration:underline;text-underline-offset:6px}
+.tools{margin-left:auto;display:flex;gap:18px;align-items:center;font-size:.92rem}
+.tools input{padding:8px 12px;border:1px solid var(--line);width:170px;font:inherit}
+.badge{background:var(--red);color:#fff;border-radius:99px;font-size:.72rem;padding:1px 7px;margin-left:4px}
+.hero{position:relative;height:min(78vh,620px);background:var(--soft)}
+.hero .txt{position:absolute;left:5%;bottom:12%;max-width:480px;color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.45)}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.02}
+.hero p{margin:12px 0 22px}
+.btn{display:inline-block;background:#fff;color:var(--ink);padding:13px 28px;font-weight:700;border:1px solid var(--ink);margin-right:8px}
+.btn.dark{background:var(--ink);color:#fff}.btn:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.btn.full{width:100%;text-align:center;margin:0}
+h2{font-size:1.5rem;margin:44px 0 18px}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cat{position:relative;aspect-ratio:3/4;overflow:hidden}
+.cat span{position:absolute;left:14px;bottom:14px;background:#fff;padding:8px 18px;font-weight:700}
+.cat img{transition:transform .4s}.cat:hover img{transform:scale(1.05)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 16px}
+.pc .im{aspect-ratio:3/4;position:relative;overflow:hidden}
+.heart{position:absolute;top:10px;right:10px;background:#fff;width:34px;height:34px;border-radius:50%;font-size:1.1rem}
+.sale{position:absolute;left:0;bottom:10px;background:var(--red);color:#fff;font-size:.75rem;font-weight:700;padding:3px 10px}
+.pc h3{font-size:.95rem;font-weight:400;margin-top:8px}.pc b{margin-right:8px}.pc s{color:var(--muted);font-size:.88rem}
+.top{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:10px}
+.top select{padding:8px;border:1px solid var(--line);font:inherit}
+.crumbs{font-size:.85rem;color:var(--muted);margin:20px 0}
+.pd{display:grid;grid-template-columns:1.1fr 1fr;gap:44px;margin-bottom:50px}
+.pd .big{aspect-ratio:3/4}
+.pd h1{font-size:1.8rem}.pd .pr{font-size:1.3rem;margin:10px 0 20px}
+.sizes{display:flex;gap:8px;margin:10px 0 24px;flex-wrap:wrap}
+.sz{min-width:50px;padding:10px;border:1px solid var(--line)}.sz[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.auth{max-width:420px;margin:50px auto;padding:30px;border:1px solid var(--line)}
+.auth h1{margin-bottom:6px}.auth label{display:block;margin:14px 0 4px;font-size:.88rem}
+.auth input,.co input,.co textarea{width:100%;padding:12px;border:1px solid #bbb;font:inherit}
+.auth .btn{margin:20px 0 0}.msg{color:var(--red);font-size:.85rem;min-height:1.2em;margin-top:8px}
+.co{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;margin:30px 0 50px}
+.co label{display:block;margin:12px 0 4px;font-size:.88rem}
+.sum{background:var(--soft);padding:22px;align-self:start}
+.row{display:flex;justify-content:space-between;padding:6px 0}.row.t{font-weight:700;border-top:1px solid #ccc;margin-top:8px;padding-top:12px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:.2s;z-index:30}.ov.on{opacity:1;pointer-events:auto}
+.dr{position:fixed;top:0;right:0;height:100%;width:min(410px,100%);background:#fff;z-index:40;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column}.dr.on{transform:none}
+.dh{display:flex;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line);font-weight:700}
+.ln{flex:1;overflow:auto;padding:6px 20px}
+.li{display:grid;grid-template-columns:70px 1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.li .t{width:70px;height:92px}.li button{color:var(--red);font-size:.8rem}
+.qb{display:inline-flex;border:1px solid var(--line);margin-top:6px}.qb button{width:26px;height:26px}.qb span{min-width:24px;text-align:center}
+.df{padding:18px 20px;border-top:1px solid var(--line)}
+.ok{text-align:center;padding:90px 0}
+footer{background:var(--soft);margin-top:60px;padding:40px 0 24px;font-size:.9rem}
+.fc{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px}footer h4{margin-bottom:10px}footer li{list-style:none;margin:6px 0;color:var(--muted)}
+.cp{margin-top:26px;color:var(--muted);font-size:.82rem}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;opacity:0;transition:.25s;z-index:60;pointer-events:none}.toast.on{opacity:1}
+@media(max-width:860px){nav{display:none}.cats,.grid{grid-template-columns:1fr 1fr}.pd,.co{grid-template-columns:1fr}.fc{grid-template-columns:1fr 1fr}.tools input{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="promo">Free delivery on orders above ₹999 · Members get extra 10% off</div>
+<header><div class="wrap bar">
+  <a href="#/" class="logo">STYLO</a>
+  <nav id="nav"><a href="#/shop/Ladies">Ladies</a><a href="#/shop/Men">Men</a><a href="#/shop/Kids">Kids</a><a href="#/shop/Shoes">Shoes</a><a href="#/shop/All">Sale</a></nav>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search" aria-label="Search">
+    <a href="#/login" id="acct">Sign in</a>
+    <button id="bagBtn">Bag<span class="badge" id="cnt">0</span></button>
+  </div>
+</div></header>
+
+<main id="app"></main>
+
+<footer><div class="wrap">
+  <div class="fc">
+    <div><h4>STYLO</h4><p>Everyday fashion for the whole family at honest prices.</p></div>
+    <div><h4>Shop</h4><ul><li>Ladies</li><li>Men</li><li>Kids</li><li>Shoes</li></ul></div>
+    <div><h4>Help</h4><ul><li>Delivery</li><li>Returns</li><li>Size guide</li></ul></div>
+    <div><h4>Contact</h4><ul><li>care@stylo.example</li><li>+91 90000 00000</li></ul></div>
+  </div>
+  <p class="cp">© 2026 STYLO. Demo store for learning.</p>
+</div></footer>
+
+<div class="ov" id="ov"></div>
+<aside class="dr" id="dr" aria-label="Shopping bag">
+  <div class="dh"><span>Shopping bag</span><button id="x" aria-label="Close" style="font-size:1.5rem">×</button></div>
+  <div class="ln" id="ln"></div>
+  <div class="df"><div class="row t" style="border:0;margin:0;padding:0 0 12px"><span>Total</span><span id="tot">₹0</span></div>
+  <a href="#/checkout" class="btn dark full" id="go">Checkout</a></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* Images load from Unsplash (internet needed). If one fails, a placeholder photo is shown. */
+const U=(id,w=700)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=70`;
+const P=[
+ {id:1,n:"Basic Cotton T-shirt",c:"Men",p:499,o:799,i:"1521572163474-6864f9cf17ab"},
+ {id:2,n:"Oversized Black Tee",c:"Men",p:699,o:999,i:"1583743814966-8936f5b7be1a"},
+ {id:3,n:"Linen Blend Dress",c:"Ladies",p:1799,o:2499,i:"1434389677669-e08b4cac3105"},
+ {id:4,n:"Regular Fit Shirt",c:"Men",p:999,o:1499,i:"1489987707025-afc232f7ea0f"},
+ {id:5,n:"Red Street Sneakers",c:"Shoes",p:2299,o:3299,i:"1542291026-7eec264c27ff"},
+ {id:6,n:"Everyday Running Shoes",c:"Shoes",p:1899,o:2599,i:"1491553895911-0055eca6402d"},
+ {id:7,n:"Summer Wrap Dress",c:"Ladies",p:1499,o:1999,i:"1445205170230-053b83016050"},
+ {id:8,n:"Soft Knit Top",c:"Ladies",p:899,o:1299,i:"1523381210434-271e8be1f52b"},
+ {id:9,n:"Denim Jacket",c:"Men",p:2199,o:2999,i:"1441984904996-e0b6ba687e04"},
+ {id:10,n:"Canvas Tote Bag",c:"Ladies",p:599,o:899,i:"1512436991641-6745cdb1723f"},
+ {id:11,n:"Kids Casual Set",c:"Kids",p:799,o:1199,i:"1503342217505-b0a15ec3261c"},
+ {id:12,n:"Kids Cotton Tee Pack",c:"Kids",p:649,o:899,i:"1519238263530-99bdd11df2ea"}
+];
+const $=s=>document.querySelector(s),R=n=>"₹"+n.toLocaleString("en-IN");
+const img=(p,w)=>`<img src="${U(p.i,w)}" alt="${p.n}" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/stylo${p.id}/600/800'">`;
+let cart={},wish={},user=null,query="";
+try{cart=JSON.parse(localStorage.getItem("st-cart"))||{};wish=JSON.parse(localStorage.getItem("st-wish"))||{};user=JSON.parse(localStorage.getItem("st-user"))}catch(e){}
+const store=()=>{try{localStorage.setItem("st-cart",JSON.stringify(cart));localStorage.setItem("st-wish",JSON.stringify(wish))}catch(e){}};
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),1800)};
+
+const card=p=>`<article class="pc"><a href="#/product/${p.id}"><div class="im">${img(p)}<span class="sale">-${Math.round((1-p.p/p.o)*100)}%</span></div></a>
+<button class="heart" data-w="${p.id}" aria-label="Save to wishlist">${wish[p.id]?"♥":"♡"}</button>
+<h3>${p.n}</h3><div><b>${R(p.p)}</b><s>${R(p.o)}</s></div></article>`;
+
+const views={
+ home(){const t=P.filter(p=>[3,1,5,7].includes(p.id));
+  return `<section class="hero"><img src="${U("1445205170230-053b83016050",1600)}" alt="" onerror="this.src='https://picsum.photos/seed/styloh/1600/900'">
+  <div class="txt"><h1>New season, new you</h1><p>Fresh looks for Ladies, Men and Kids. Up to 40% off.</p><a class="btn" href="#/shop/Ladies">Shop Ladies</a><a class="btn" href="#/shop/Men">Shop Men</a></div></section>
+  <div class="wrap"><h2>Shop by category</h2><div class="cats">
+  ${[["Ladies",3],["Men",1],["Kids",11],["Shoes",5]].map(([c,i])=>`<a class="cat" href="#/shop/${c}">${img(P[i-1],600)}<span>${c}</span></a>`).join("")}</div>
+  <h2>Trending now</h2><div class="grid">${t.map(card).join("")}</div></div>`},
+ shop(cat){const sort=views.sort||"";let l=P.filter(p=>(cat==="All"||p.c===cat)&&p.n.toLowerCase().includes(query));
+  if(sort==="lo")l.sort((a,b)=>a.p-b.p);if(sort==="hi")l.sort((a,b)=>b.p-a.p);
+  return `<div class="wrap"><div class="crumbs"><a href="#/">Home</a> / ${cat==="All"?"Sale":cat}</div>
+  <div class="top"><h1>${cat==="All"?"Sale":cat} <small style="font-weight:400;color:var(--muted)">(${l.length})</small></h1>
+  <select id="sort" aria-label="Sort"><option value="">Sort: Featured</option><option value="lo"${sort==="lo"?" selected":""}>Price: low to high</option><option value="hi"${sort==="hi"?" selected":""}>Price: high to low</option></select></div>
+  <div class="grid" style="margin-top:22px">${l.length?l.map(card).join(""):"<p>No products found.</p>"}</div></div>`},
+ product(id){const p=P.find(x=>x.id==id);if(!p)return views.shop("All");
+  return `<div class="wrap"><div class="crumbs"><a href="#/">Home</a> / <a href="#/shop/${p.c}">${p.c}</a> / ${p.n}</div>
+  <div class="pd"><div class="big">${img(p,1000)}</div><div><h1>${p.n}</h1>
+  <div class="pr"><b>${R(p.p)}</b> <s style="color:var(--muted);font-size:1rem">${R(p.o)}</s></div>
+  <p style="color:var(--muted);margin-bottom:20px">Soft, comfortable fabric with a clean fit. Easy to wear all day and simple to style.</p>
+  <b>Size</b><div class="sizes" id="sizes">${["S","M","L","XL"].map((s,i)=>`<button class="sz" aria-pressed="${i===1}" data-s="${s}">${s}</button>`).join("")}</div>
+  <button class="btn dark full" id="addp" data-id="${p.id}">Add to bag</button>
+  <p style="margin-top:16px;font-size:.88rem;color:var(--muted)">Free returns within 7 days. Cash on delivery available.</p></div></div>
+  <h2>You may also like</h2><div class="grid">${P.filter(x=>x.c===p.c&&x.id!==p.id).slice(0,4).map(card).join("")}</div></div>`},
+ login(reg){return `<div class="auth"><h1>${reg?"Create account":"Sign in"}</h1><p style="color:var(--muted)">${reg?"Join to track orders and save favourites.":"Welcome back to STYLO."}</p>
+  <form id="af" novalidate>${reg?`<label for="an">Full name</label><input id="an" autocomplete="name">`:""}
+  <label for="ae">Email</label><input id="ae" type="email" autocomplete="email">
+  <label for="ap">Password</label><input id="ap" type="password" autocomplete="${reg?"new-password":"current-password"}">
+  <p class="msg" id="msg" role="alert"></p><button class="btn dark full">${reg?"Create account":"Sign in"}</button></form>
+  <p style="margin-top:18px;font-size:.9rem">${reg?`Already a member? <a href="#/login" style="text-decoration:underline">Sign in</a>`:`New here? <a href="#/register" style="text-decoration:underline">Create an account</a>`}</p></div>`},
+ checkout(){const e=Object.entries(cart);if(!e.length)return `<div class="ok"><h1>Your bag is empty</h1><p style="margin:10px 0 20px">Add something you like first.</p><a class="btn dark" href="#/shop/All">Continue shopping</a></div>`;
+  const t=e.reduce((s,[k,q])=>s+P.find(p=>p.id==k.split("-")[0]).p*q,0),ship=t>=999?0:79;
+  return `<div class="wrap"><h1 style="margin-top:30px">Checkout</h1><div class="co"><form id="of"><label for="on">Full name</label><input id="on" required value="${user?user.name:""}">
+  <label for="op">Mobile</label><input id="op" type="tel" pattern="[0-9]{10}" required placeholder="10 digits">
+  <label for="oa">Address</label><textarea id="oa" rows="3" required></textarea>
+  <label for="oc">City and PIN code</label><input id="oc" required><button class="btn dark full" style="margin-top:20px">Place order (Cash on delivery)</button></form>
+  <div class="sum"><b>Order summary</b>${e.map(([k,q])=>{const p=P.find(x=>x.id==k.split("-")[0]);return `<div class="row"><span>${p.n} (${k.split("-")[1]}) × ${q}</span><span>${R(p.p*q)}</span></div>`}).join("")}
+  <div class="row"><span>Delivery</span><span>${ship?R(ship):"Free"}</span></div><div class="row t"><span>Total</span><span>${R(t+ship)}</span></div></div></div></div>`},
+ done(){return `<div class="ok"><h1>Thank you for your order</h1><p style="margin:10px 0 20px">We will confirm it on your mobile number shortly.</p><a class="btn dark" href="#/">Back to home</a></div>`}
+};
+
+function route(){const [,pg,arg]=location.hash.split("/");let h;
+ if(pg==="shop")h=views.shop(decodeURIComponent(arg||"All"));else if(pg==="product")h=views.product(arg);
+ else if(pg==="login")h=views.login(false);else if(pg==="register")h=views.login(true);
+ else if(pg==="checkout")h=views.checkout();else if(pg==="done")h=views.done();else h=views.home();
+ $("#app").innerHTML=h;window.scrollTo(0,0);
+ document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")===location.hash));
+ const so=$("#sort");if(so)so.onchange=e=>{views.sort=e.target.value;route()};
+ const af=$("#af");if(af)af.onsubmit=e=>{e.preventDefault();const em=$("#ae").value.trim(),pw=$("#ap").value,nm=$("#an")?$("#an").value.trim():"";
+  if(nm===""&&$("#an"))return $("#msg").textContent="Enter your name.";
+  if(!/^\S+@\S+\.\S+$/.test(em))return $("#msg").textContent="Enter a valid email address.";
+  if(pw.length<6)return $("#msg").textContent="Password must be at least 6 characters.";
+  /* Demo only: connect this to your backend (e.g. Django API) for real authentication. */
+  user={name:nm||em.split("@")[0],email:em};try{localStorage.setItem("st-user",JSON.stringify(user))}catch(x){}
+  head();toast("Signed in as "+user.name);location.hash="#/"};
+ const of=$("#of");if(of)of.onsubmit=e=>{e.preventDefault();cart={};store();draw();location.hash="#/done"};
+}
+function head(){const a=$("#acct");a.textContent=user?"Hi, "+user.name.split(" ")[0]:"Sign in";
+ a.href=user?"#/":"#/login";a.onclick=user?(e=>{e.preventDefault();if(confirm("Sign out?")){user=null;try{localStorage.removeItem("st-user")}catch(x){}head()}}):null}
+function draw(){let tot=0,n=0;const e=Object.entries(cart);
+ $("#ln").innerHTML=e.length?e.map(([k,q])=>{const [id,s]=k.split("-"),p=P.find(x=>x.id==id);tot+=p.p*q;n+=q;
+  return `<div class="li"><div class="t">${img(p,160)}</div><div><b>${p.n}</b><br>Size ${s}<br><span class="qb"><button data-d="-1" data-k="${k}" aria-label="Less">−</button><span>${q}</span><button data-d="1" data-k="${k}" aria-label="More">+</button></span></div>
+  <div style="text-align:right">${R(p.p*q)}<br><button data-r="${k}">Remove</button></div></div>`}).join(""):"<p style='padding:24px 0;color:var(--muted)'>Your bag is empty.</p>";
+ $("#tot").textContent=R(tot);$("#cnt").textContent=n;$("#go").style.display=e.length?"block":"none";store()}
+const bag=o=>{$("#dr").classList.toggle("on",o);$("#ov").classList.toggle("on",o)};
+document.addEventListener("click",e=>{const t=e.target;
+ if(t.dataset.w){wish[t.dataset.w]=!wish[t.dataset.w];t.textContent=wish[t.dataset.w]?"♥":"♡";store();return}
+ if(t.classList.contains("sz")){document.querySelectorAll(".sz").forEach(b=>b.setAttribute("aria-pressed",b===t));return}
+ if(t.id==="addp"){const s=document.querySelector(".sz[aria-pressed=true]").dataset.s,k=t.dataset.id+"-"+s;cart[k]=(cart[k]||0)+1;draw();bag(true);return}
+ if(t.dataset.d){cart[t.dataset.k]+=+t.dataset.d;if(cart[t.dataset.k]<=0)delete cart[t.dataset.k];draw()}
+ if(t.dataset.r){delete cart[t.dataset.r];draw()}
+ if(t.id==="go")bag(false)});
+$("#bagBtn").onclick=()=>bag(true);$("#x").onclick=$("#ov").onclick=()=>bag(false);
+$("#q").oninput=e=>{query=e.target.value.trim().toLowerCase();if(!location.hash.startsWith("#/shop"))location.hash="#/shop/All";else route()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")bag(false)});
+window.addEventListener("hashchange",route);head();draw();route();
+</script>
+</body>
+</html>
