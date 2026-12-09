@@ -9,3 +9,4 @@ Pillow>=10.0
 gunicorn
 whitenoise
 django-cors-headers
+python-decouple
