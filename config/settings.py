@@ -17,15 +17,16 @@ SECRET_KEY = os.getenv(
     "dev-only-change-me"
 )
 
-DEBUG = os.getenv("DEBUG", "True").lower() == "true"
+DEBUG = os.getenv("DEBUG", "False").lower() == "true"
 
-ALLOWED_HOSTS = os.getenv(
-    "ALLOWED_HOSTS",
-    "django-ecommerce-api-10.onrender.com,localhost,127.0.0.1"
-).split(",")
+ALLOWED_HOSTS = [
+    'django-ecommerce-api-14.onrender.com',
+    'localhost',
+    '127.0.0.1',
+]
 
 CSRF_TRUSTED_ORIGINS = [
-    "https://django-ecommerce-api-10.onrender.com",
+    'https://django-ecommerce-api-14.onrender.com',
 ]
 
 
