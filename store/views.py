@@ -1,46 +1,50 @@
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import render
 from django.db import transaction
-
-from rest_framework import generics, permissions, status, viewsets
+from rest_framework import generics, viewsets, status
 from rest_framework.views import APIView
 from rest_framework.response import Response
+from rest_framework.permissions import AllowAny, IsAuthenticated
 
-from drf_spectacular.utils import extend_schema
-
-from .models import Category, Product, Cart, CartItem, Order
+from .models import Category, Product, Cart, CartItem
 from .serializers import (
     RegisterSerializer,
     CategorySerializer,
     ProductSerializer,
     CartSerializer,
     CartItemSerializer,
-    OrderSerializer,
     CheckoutSerializer,
+    OrderSerializer,
 )
-from .permissions import IsAdminOrReadOnly
+from rest_framework.permissions import BasePermission, SAFE_METHODS
+
+
+class IsAdminOrReadOnly(BasePermission):
+    def has_permission(self, request, view):
+        return (
+            request.method in SAFE_METHODS
+            or bool(request.user and request.user.is_staff)
+        )
 
 
 class RegisterView(generics.CreateAPIView):
     serializer_class = RegisterSerializer
-    permission_classes = [permissions.AllowAny]
+    permission_classes = [AllowAny]
 
 
 class CategoryViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Category.objects.all()
     serializer_class = CategorySerializer
-    permission_classes = [permissions.AllowAny]
+    permission_classes = [AllowAny]
 
 
 class ProductViewSet(viewsets.ModelViewSet):
+    queryset = Product.objects.filter(is_active=True).select_related("category")
     serializer_class = ProductSerializer
     permission_classes = [IsAdminOrReadOnly]
     lookup_field = "slug"
 
     def get_queryset(self):
-        queryset = Product.objects.filter(
-            is_active=True
-        ).select_related("category")
-
+        queryset = super().get_queryset()
         category = self.request.query_params.get("category")
         search = self.request.query_params.get("search")
 
@@ -54,31 +58,32 @@ class ProductViewSet(viewsets.ModelViewSet):
 
 
 class CartView(APIView):
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [IsAuthenticated]
 
     def get(self, request):
         cart, _ = Cart.objects.get_or_create(user=request.user)
         return Response(CartSerializer(cart).data)
 
-    @extend_schema(
-        request=CartItemSerializer,
-        responses={200: CartSerializer},
-    )
     def post(self, request):
-        cart, _ = Cart.objects.get_or_create(user=request.user)
-
         serializer = CartItemSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
 
         product = serializer.validated_data["product"]
         quantity = serializer.validated_data["quantity"]
 
-        if quantity > product.stock:
+        if quantity < 1:
             return Response(
-                {"detail": "Requested quantity is not available."},
+                {"error": "Quantity must be at least 1."},
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
+        if product.stock < quantity:
+            return Response(
+                {"error": "Not enough stock."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        cart, _ = Cart.objects.get_or_create(user=request.user)
         item, created = CartItem.objects.get_or_create(
             cart=cart,
             product=product,
@@ -86,88 +91,58 @@ class CartView(APIView):
         )
 
         if not created:
-            new_quantity = item.quantity + quantity
-
-            if new_quantity > product.stock:
+            if product.stock < item.quantity + quantity:
                 return Response(
-                    {"detail": "Requested quantity exceeds available stock."},
+                    {"error": "Not enough stock."},
                     status=status.HTTP_400_BAD_REQUEST,
                 )
+            item.quantity += quantity
+            item.save()
 
-            item.quantity = new_quantity
-            item.save(update_fields=["quantity"])
-
-        return Response(CartSerializer(cart).data)
+        return Response(CartSerializer(cart).data, status=status.HTTP_200_OK)
 
 
 class CartItemDetailView(APIView):
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [IsAuthenticated]
 
     def patch(self, request, pk):
-        item = get_object_or_404(
-            CartItem,
-            pk=pk,
-            cart__user=request.user,
-        )
+        try:
+            item = CartItem.objects.get(pk=pk, cart__user=request.user)
+        except CartItem.DoesNotExist:
+            return Response({"error": "Item not found."}, status=404)
 
         quantity = request.data.get("quantity")
 
-        if (
-            not isinstance(quantity, int)
-            or isinstance(quantity, bool)
-            or quantity < 1
-        ):
-            return Response(
-                {"detail": "quantity must be a positive integer."},
-                status=status.HTTP_400_BAD_REQUEST,
-            )
+        if not isinstance(quantity, int) or quantity < 1:
+            return Response({"error": "Invalid quantity."}, status=400)
 
         if quantity > item.product.stock:
-            return Response(
-                {"detail": "Requested quantity is not available."},
-                status=status.HTTP_400_BAD_REQUEST,
-            )
+            return Response({"error": "Not enough stock."}, status=400)
 
         item.quantity = quantity
-        item.save(update_fields=["quantity"])
-
+        item.save()
         return Response(CartSerializer(item.cart).data)
 
     def delete(self, request, pk):
-        item = get_object_or_404(
-            CartItem,
-            pk=pk,
-            cart__user=request.user,
-        )
+        try:
+            item = CartItem.objects.get(pk=pk, cart__user=request.user)
+        except CartItem.DoesNotExist:
+            return Response({"error": "Item not found."}, status=404)
 
-        cart = item.cart
         item.delete()
-
-        return Response(CartSerializer(cart).data)
+        return Response({"message": "Item removed."})
 
 
 class CheckoutView(generics.CreateAPIView):
     serializer_class = CheckoutSerializer
-    permission_classes = [permissions.IsAuthenticated]
-
-    def get_serializer_context(self):
-        context = super().get_serializer_context()
-        context["request"] = self.request
-        return context
+    permission_classes = [IsAuthenticated]
 
     def create(self, request, *args, **kwargs):
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
 
-        try:
-            with transaction.atomic():
-                order = serializer.save()
-
-        except Cart.DoesNotExist:
-            return Response(
-                {"detail": "Cart not found."},
-                status=status.HTTP_400_BAD_REQUEST,
-            )
+        with transaction.atomic():
+            order = serializer.save()
 
         return Response(
             OrderSerializer(order).data,
@@ -177,12 +152,17 @@ class CheckoutView(generics.CreateAPIView):
 
 class OrderViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = OrderSerializer
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
-        return Order.objects.filter(
-            user=self.request.user
-        ).prefetch_related("items")
+        return (
+            request_orders(self.request.user)
+        )
+
+
+def request_orders(user):
+    from .models import Order
+    return Order.objects.filter(user=user).prefetch_related("items")
 
 
 def home_page(request):

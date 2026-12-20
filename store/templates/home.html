@@ -1,582 +1,379 @@
-{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>STYLO – Fashion Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STYLO | Wear Your Style</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;color:#171717;line-height:1.5}
-a{color:inherit;text-decoration:none}
-button{cursor:pointer;font:inherit}
-header{position:sticky;top:0;background:white;border-bottom:1px solid #ddd;z-index:5}
-.wrap{max-width:1200px;margin:auto;padding:15px 20px}
-.bar{display:flex;align-items:center;gap:25px}
-.logo{font-size:27px;font-weight:bold;color:#d4001a}
-nav{display:flex;gap:20px}
-.tools{margin-left:auto;display:flex;gap:15px;align-items:center}
-input,textarea{padding:11px;border:1px solid #bbb;width:100%;font:inherit}
-button,.btn{padding:11px 20px;border:0;background:#171717;color:white;display:inline-block}
-.btn{margin-top:12px}
-.red{background:#d4001a}
-h1,h2{margin:25px 0 15px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.product{border:1px solid #eee;padding:10px}
-.product img{width:100%;height:260px;object-fit:cover;background:#eee}
-.product h3{font-size:16px;margin:8px 0}
-.price{font-weight:bold}
-.form{max-width:450px;margin:35px auto;padding:25px;border:1px solid #ddd}
-.form label{display:block;margin-top:14px}
-.form button{width:100%;margin-top:18px}
-.msg{color:#c00;margin-top:10px;overflow-wrap:anywhere}
-.cartitem{display:flex;justify-content:space-between;gap:15px;padding:14px 0;border-bottom:1px solid #ddd}
-.cartitem button{padding:5px 10px;margin:3px}
-.summary{background:#f5f5f5;padding:20px;margin-top:20px}
-footer{margin-top:60px;padding:35px;background:#f5f5f5}
-.muted{color:#777}
-@media(max-width:750px){
- .grid{grid-template-columns:repeat(2,1fr)}
- nav{display:none}
- .bar{gap:10px}
- .tools{gap:8px}
- .product img{height:200px}
-}
+body{font-family:Arial,sans-serif;background:#faf9f6;color:#171717}
+header{background:#fff;padding:18px 7%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5;border-bottom:1px solid #eee}
+.logo{font-size:28px;font-weight:900;letter-spacing:4px}
+nav{display:flex;gap:24px;align-items:center}
+nav a{color:#222;text-decoration:none;font-size:14px}
+button{cursor:pointer;border:0;padding:12px 18px;background:#171717;color:white;font-weight:bold}
+.hero{margin:25px auto;width:90%;min-height:390px;background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.08)),url('https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1600') center/cover;display:flex;align-items:center;padding:45px;color:white}
+.hero h1{font-size:clamp(38px,6vw,68px);max-width:550px;line-height:1.05}
+.hero p{margin:18px 0;font-size:16px}
+.section{width:90%;margin:55px auto}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}
+.section h2{font-size:30px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{background:#eee;color:#222;border-radius:20px;padding:9px 16px}
+.filters button.active{background:#171717;color:#fff}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.product{background:white;border:1px solid #eee;padding-bottom:16px}
+.product img{width:100%;height:270px;object-fit:cover;background:#eee}
+.product-info{padding:14px}
+.product-info small{color:#777}
+.product-info h3{font-size:16px;margin:8px 0}
+.price{font-weight:bold;margin:10px 0}
+.product-info button{width:100%}
+.panel{display:none;background:#fff;padding:25px;border:1px solid #ddd;margin:20px auto;width:90%;max-width:650px}
+.panel input,.panel textarea{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #ccc}
+.panel h2{margin-bottom:15px}
+.cart-row{display:flex;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid #eee}
+.cart-row button{padding:7px 10px;margin-left:5px}
+footer{text-align:center;background:#171717;color:white;padding:35px;margin-top:50px}
+.notice{margin:12px 0;color:#b42318}
+@media(max-width:900px){.products{grid-template-columns:repeat(2,1fr)}nav{gap:10px}}
+@media(max-width:550px){header{padding:15px 5%;flex-wrap:wrap;gap:15px}.products{grid-template-columns:1fr 1fr;gap:10px}.product img{height:190px}.section{width:94%}.hero{width:94%;min-height:320px;padding:25px}}
 </style>
 </head>
 <body>
 
 <header>
-<div class="wrap bar">
-<a href="#/" class="logo">STYLO</a>
-<nav>
-<a href="#/">Home</a>
-<a href="#/shop">Shop</a>
-<a href="#/orders">My Orders</a>
-</nav>
-<div class="tools">
-<a href="#/login" id="account">Sign in</a>
-<a href="#/cart">Bag (<span id="count">0</span>)</a>
-</div>
-</div>
+  <div class="logo">STYLO.</div>
+  <nav>
+    <a href="#" onclick="showSection('shop');return false">Shop</a>
+    <a href="#" onclick="showSection('cart');return false">Cart (<span id="cartCount">0</span>)</a>
+    <a href="#" onclick="showSection('orders');return false">My Orders</a>
+    <a href="#" onclick="showSection('account');return false" id="accountLink">Login</a>
+  </nav>
 </header>
 
-<main class="wrap" id="app">
-<p>Loading STYLO...</p>
+<section class="hero">
+  <div>
+    <h1>WEAR YOUR STYLE.</h1>
+    <p>Discover your everyday fashion. New looks, new confidence.</p>
+    <button onclick="showSection('shop')">SHOP COLLECTION</button>
+  </div>
+</section>
+
+<main>
+<section class="section" id="shop">
+  <div class="section-head">
+    <h2>Our Collection</h2>
+    <div class="filters">
+      <button class="active" onclick="filterProducts('all',this)">All</button>
+      <button onclick="filterProducts('men',this)">Men</button>
+      <button onclick="filterProducts('women',this)">Women</button>
+      <button onclick="filterProducts('accessories',this)">Accessories</button>
+    </div>
+  </div>
+  <div id="productGrid" class="products">Loading collection...</div>
+</section>
+
+<section class="panel" id="account">
+  <h2 id="accountTitle">Login to STYLO</h2>
+  <div id="registerFields" style="display:none">
+    <label>Full name</label><input id="fullName" placeholder="Your name">
+  </div>
+  <label>Email</label><input id="email" type="email" placeholder="Email address">
+  <label>Password</label><input id="password" type="password" placeholder="Password">
+  <p class="notice" id="accountMessage"></p>
+  <button onclick="submitAccount()">Continue</button>
+  <p style="margin-top:15px">
+    <a href="#" onclick="toggleRegister();return false" id="toggleAccount">Create an account</a>
+  </p>
+  <button id="logoutButton" style="display:none;margin-top:12px" onclick="logout()">Logout</button>
+</section>
+
+<section class="panel" id="cart">
+  <h2>Your Shopping Bag</h2>
+  <div id="cartItems">Login to view your cart.</div>
+  <h3 id="cartTotal" style="margin:20px 0"></h3>
+  <button onclick="showSection('checkout')">Proceed to Checkout</button>
+</section>
+
+<section class="panel" id="checkout">
+  <h2>Delivery Details</h2>
+  <label>Full name</label><input id="deliveryName" placeholder="Full name">
+  <label>Phone</label><input id="phone" placeholder="Phone number">
+  <label>Address</label><textarea id="address" placeholder="House, street, area"></textarea>
+  <label>City</label><input id="city" placeholder="City">
+  <label>Postal code</label><input id="postalCode" placeholder="PIN code">
+  <p class="notice" id="checkoutMessage"></p>
+  <button onclick="placeOrder()">PLACE ORDER</button>
+</section>
+
+<section class="panel" id="orders">
+  <h2>My Orders</h2>
+  <div id="ordersList">Login to see your orders.</div>
+</section>
 </main>
 
 <footer>
-<div class="wrap">
-<h2>STYLO</h2>
-<p>Everyday fashion for the whole family.</p>
-<p class="muted">© 2026 STYLO</p>
-</div>
+  <h2>STYLO.</h2>
+  <p style="margin-top:12px">Wear Your Style. Everyday.</p>
 </footer>
 
 <script>
-const API = "/api/";
-const $ = selector => document.querySelector(selector);
-
+const API = "/api";
 let products = [];
-let cart = {items: [], total: 0};
-let user = null;
-let searchText = "";
+let selectedCategory = "all";
+let registering = false;
 
-try {
-    user = JSON.parse(localStorage.getItem("st-user"));
-} catch(e) {
-    user = null;
+const accessToken = () => localStorage.getItem("st-access");
+
+async function api(path, options={}) {
+  const headers = {"Content-Type":"application/json", ...(options.headers || {})};
+  if(accessToken()) headers.Authorization = "Bearer " + accessToken();
+
+  const response = await fetch(API + path, {...options, headers});
+  const data = await response.json().catch(()=>({}));
+
+  if(!response.ok) {
+    const message = data.detail || data.error ||
+      Object.values(data).flat().join(" ") || "Something went wrong";
+    throw new Error(message);
+  }
+  return data;
 }
 
-function token() {
-    return localStorage.getItem("st-access");
-}
-
-async function api(endpoint, method="GET", data=null) {
-    const headers = {"Content-Type": "application/json"};
-
-    if (token()) {
-        headers.Authorization = "Bearer " + token();
-    }
-
-    const response = await fetch(API + endpoint, {
-        method,
-        headers,
-        body: data === null ? null : JSON.stringify(data)
-    });
-
-    const result = await response.json().catch(() => ({}));
-
-    if (!response.ok) {
-        if (response.status === 401 && token()) {
-            localStorage.removeItem("st-access");
-            localStorage.removeItem("st-refresh");
-        }
-
-        let message = result.detail || "Request failed.";
-
-        if (typeof result === "object" && !result.detail) {
-            message = Object.entries(result)
-                .map(([key, value]) => key + ": " + JSON.stringify(value))
-                .join(" | ");
-        }
-
-        throw new Error(message);
-    }
-
-    return result;
-}
-
-function money(value) {
-    return "₹" + Number(value || 0).toLocaleString("en-IN");
-}
-
-function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&":"&amp;",
-        "<":"&lt;",
-        ">":"&gt;",
-        '"':"&quot;",
-        "'":"&#039;"
-    })[char]);
-}
-
-function image(product) {
-    const url = product.image_url;
-    if (!url) return "";
-    return `<img src="${escapeHTML(url)}" alt="${escapeHTML(product.name)}"
-      onerror="this.style.display='none'">`;
-}
-
-function updateHeader() {
-    $("#account").textContent = user
-        ? "Hi, " + (user.name || user.email)
-        : "Sign in";
-
-    $("#count").textContent = (cart.items || [])
-        .reduce((sum, item) => sum + Number(item.quantity), 0);
+function showSection(id) {
+  document.querySelectorAll(".panel").forEach(p=>p.style.display="none");
+  if(id==="shop") {
+    document.getElementById("shop").scrollIntoView({behavior:"smooth"});
+    return;
+  }
+  document.getElementById(id).style.display="block";
+  document.getElementById(id).scrollIntoView({behavior:"smooth"});
+  if(id==="cart") loadCart();
+  if(id==="orders") loadOrders();
+  if(id==="account") updateAccount();
 }
 
 async function loadProducts() {
-    const result = await api("products/");
-    products = Array.isArray(result) ? result : (result.results || []);
+  try {
+    const data = await api("/products/");
+    products = Array.isArray(data) ? data : (data.results || []);
+    renderProducts();
+  } catch(error) {
+    document.getElementById("productGrid").textContent = error.message;
+  }
 }
 
-async function loadCart() {
-    if (!token()) {
-        cart = {items: [], total: 0};
-        updateHeader();
-        return;
-    }
+function renderProducts() {
+  const list = selectedCategory==="all" ? products :
+    products.filter(p=>(p.category_name || "").toLowerCase()===selectedCategory);
 
-    cart = await api("cart/");
-    updateHeader();
-}
+  const grid = document.getElementById("productGrid");
+  if(!list.length) {
+    grid.innerHTML="<p>No products found. Please check back soon.</p>";
+    return;
+  }
 
-function productCard(p) {
-    return `
+  grid.innerHTML = list.map(p=>`
     <article class="product">
-        <a href="#/product/${encodeURIComponent(p.slug)}">
-            ${image(p)}
-            <h3>${escapeHTML(p.name)}</h3>
-        </a>
-        <p class="price">${money(p.price)}</p>
-        <p class="muted">Stock: ${p.stock}</p>
-        <button class="red" data-add="${p.id}"
-            ${p.stock < 1 ? "disabled" : ""}>Add to Bag</button>
-    </article>`;
-}
-
-function renderHome() {
-    const list = products.filter(p =>
-        p.name.toLowerCase().includes(searchText.toLowerCase())
-    );
-
-    $("#app").innerHTML = `
-        <h1>Welcome to STYLO</h1>
-        <p>Fresh fashion for everyone.</p>
-        <h2>Our Products</h2>
-        <input id="search" placeholder="Search products..."
-            value="${escapeHTML(searchText)}">
-        <div class="grid" style="margin-top:20px">
-            ${list.length
-                ? list.map(productCard).join("")
-                : "<p>No products found. Add products from Django Admin.</p>"}
-        </div>
-    `;
-
-    $("#search").oninput = event => {
-        searchText = event.target.value;
-        renderHome();
-        const input = $("#search");
-        input.focus();
-        input.setSelectionRange(searchText.length, searchText.length);
-    };
-}
-
-function renderProduct(slug) {
-    const p = products.find(item => item.slug === slug);
-
-    if (!p) {
-        $("#app").innerHTML = "<h2>Product not found.</h2>";
-        return;
-    }
-
-    $("#app").innerHTML = `
-        <h1>${escapeHTML(p.name)}</h1>
-        ${image(p)}
-        <p>${escapeHTML(p.description || "")}</p>
-        <h2>${money(p.price)}</h2>
-        <p>Available stock: ${p.stock}</p>
-        <button class="red" id="addProduct" ${p.stock < 1 ? "disabled" : ""}>
-            Add to Bag
+      <img src="${escapeHtml(p.image_url || "")}" alt="${escapeHtml(p.name)}"
+        onerror="this.style.display='none'">
+      <div class="product-info">
+        <small>${escapeHtml(p.category_name || "STYLO COLLECTION")}</small>
+        <h3>${escapeHtml(p.name)}</h3>
+        <p>${escapeHtml(p.description || "")}</p>
+        <div class="price">₹${Number(p.price).toFixed(2)}</div>
+        <button onclick="addToCart(${p.id})" ${p.stock<1?"disabled":""}>
+          ${p.stock<1?"OUT OF STOCK":"ADD TO BAG"}
         </button>
-    `;
-
-    $("#addProduct").onclick = () => addToCart(p.id);
+      </div>
+    </article>
+  `).join("");
 }
 
-function renderLogin(register=false) {
-    $("#app").innerHTML = `
-    <section class="form">
-        <h1>${register ? "Create Account" : "Sign In"}</h1>
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
 
-        <form id="authForm">
-            ${register ? `
-            <label>Full Name</label>
-            <input id="fullName" required>
-            ` : ""}
-
-            <label>Email</label>
-            <input id="email" type="email" required>
-
-            <label>Password</label>
-            <input id="password" type="password" minlength="8" required>
-
-            <p class="msg" id="message"></p>
-            <button type="submit">
-                ${register ? "Register" : "Login"}
-            </button>
-        </form>
-
-        <p style="margin-top:15px">
-            ${register
-                ? 'Already registered? <a href="#/login">Login</a>'
-                : 'New user? <a href="#/register">Create account</a>'}
-        </p>
-    </section>`;
-
-    $("#authForm").onsubmit = async event => {
-        event.preventDefault();
-
-        const email = $("#email").value.trim().toLowerCase();
-        const password = $("#password").value;
-        const message = $("#message");
-
-        message.textContent = "Please wait...";
-
-        try {
-            if (register) {
-                const name = $("#fullName").value.trim();
-                const parts = name.split(/\s+/);
-                const first = parts.shift() || "";
-
-                await api("auth/register/", "POST", {
-                    username: email,
-                    email: email,
-                    password: password,
-                    first_name: first,
-                    last_name: parts.join(" ")
-                });
-            }
-
-            const tokens = await api("auth/token/", "POST", {
-                username: email,
-                password: password
-            });
-
-            localStorage.setItem("st-access", tokens.access);
-            localStorage.setItem("st-refresh", tokens.refresh);
-
-            user = {
-                email: email,
-                name: register
-                    ? $("#fullName").value.trim()
-                    : email.split("@")[0]
-            };
-
-            localStorage.setItem("st-user", JSON.stringify(user));
-
-            await loadCart();
-            updateHeader();
-            location.hash = "#/";
-
-        } catch(error) {
-            message.textContent = error.message;
-        }
-    };
+function filterProducts(category, button) {
+  selectedCategory=category;
+  document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  renderProducts();
 }
 
 async function addToCart(productId) {
-    if (!token()) {
-        alert("Please login before adding products to your bag.");
-        location.hash = "#/login";
-        return;
-    }
-
-    try {
-        cart = await api("cart/", "POST", {
-            product_id: productId,
-            quantity: 1
-        });
-
-        updateHeader();
-        alert("Product added to your bag!");
-    } catch(error) {
-        alert(error.message);
-    }
+  if(!accessToken()) {
+    alert("Please login first.");
+    showSection("account");
+    return;
+  }
+  try {
+    await api("/cart/", {
+      method:"POST",
+      body:JSON.stringify({product_id:productId, quantity:1})
+    });
+    await loadCart();
+    alert("Product added to your bag!");
+  } catch(error) {
+    alert(error.message);
+  }
 }
 
-async function renderCart() {
-    if (!token()) {
-        $("#app").innerHTML =
-            '<h2>Please <a href="#/login">login</a> to view your bag.</h2>';
-        return;
-    }
+async function loadCart() {
+  if(!accessToken()) {
+    document.getElementById("cartItems").textContent="Please login to view your cart.";
+    return;
+  }
+  try {
+    const cart=await api("/cart/");
+    const items=cart.items || [];
+    document.getElementById("cartCount").textContent=
+      items.reduce((sum,item)=>sum+item.quantity,0);
+    document.getElementById("cartTotal").textContent=
+      "Total: ₹"+Number(cart.total || 0).toFixed(2);
 
-    try {
-        await loadCart();
-
-        const items = cart.items || [];
-
-        $("#app").innerHTML = `
-            <h1>Your Shopping Bag</h1>
-            ${items.length ? items.map(item => `
-                <div class="cartitem">
-                    <div>
-                        <b>${escapeHTML(item.product.name)}</b>
-                        <p>${money(item.product.price)} × ${item.quantity}</p>
-                        <p>Subtotal: ${money(item.line_total)}</p>
-                    </div>
-                    <div>
-                        <button data-minus="${item.id}" data-quantity="${item.quantity}">−</button>
-                        <button data-plus="${item.id}" data-quantity="${item.quantity}">+</button>
-                        <button data-remove="${item.id}">Remove</button>
-                    </div>
-                </div>
-            `).join("") : "<p>Your bag is empty.</p>"}
-
-            <div class="summary">
-                <h3>Total: ${money(cart.total)}</h3>
-                ${items.length ? '<a class="btn red" href="#/checkout">Proceed to Checkout</a>' : ""}
-            </div>
-        `;
-
-    } catch(error) {
-        $("#app").innerHTML = `<p class="msg">${escapeHTML(error.message)}</p>`;
-    }
+    document.getElementById("cartItems").innerHTML=items.length ? items.map(item=>`
+      <div class="cart-row">
+        <div>
+          <strong>${escapeHtml(item.product.name)}</strong><br>
+          ₹${Number(item.product.price).toFixed(2)} × ${item.quantity}
+        </div>
+        <div>
+          <button onclick="changeQuantity(${item.id},${item.quantity-1})">−</button>
+          <button onclick="changeQuantity(${item.id},${item.quantity+1})">+</button>
+          <button onclick="removeItem(${item.id})">Remove</button>
+        </div>
+      </div>
+    `).join("") : "Your shopping bag is empty.";
+  } catch(error) {
+    document.getElementById("cartItems").textContent=error.message;
+  }
 }
 
 async function changeQuantity(id, quantity) {
-    try {
-        cart = await api("cart/items/" + id + "/", "PATCH", {
-            quantity: quantity
-        });
-
-        await renderCart();
-        updateHeader();
-    } catch(error) {
-        alert(error.message);
-    }
+  try {
+    if(quantity<1) return removeItem(id);
+    await api("/cart/items/"+id+"/",{
+      method:"PATCH",body:JSON.stringify({quantity})
+    });
+    loadCart();
+  } catch(error) { alert(error.message); }
 }
 
 async function removeItem(id) {
-    try {
-        await api("cart/items/" + id + "/", "DELETE");
-        await renderCart();
-        updateHeader();
-    } catch(error) {
-        alert(error.message);
-    }
+  try {
+    await api("/cart/items/"+id+"/",{method:"DELETE"});
+    loadCart();
+  } catch(error) { alert(error.message); }
 }
 
-function renderCheckout() {
-    if (!token()) {
-        location.hash = "#/login";
-        return;
-    }
-
-    $("#app").innerHTML = `
-        <h1>Checkout</h1>
-        <form id="checkoutForm" class="form">
-            <label>Full Name</label>
-            <input id="fullName" required value="${escapeHTML(user?.name || "")}">
-
-            <label>Mobile Number</label>
-            <input id="phone" type="tel" pattern="[0-9+ -]{10,20}" required>
-
-            <label>Address</label>
-            <textarea id="address" required></textarea>
-
-            <label>City</label>
-            <input id="city" required>
-
-            <label>PIN Code</label>
-            <input id="postal" maxlength="12" required>
-
-            <p class="msg" id="checkoutMessage"></p>
-            <button type="submit">Place Order</button>
-        </form>
-    `;
-
-    $("#checkoutForm").onsubmit = async event => {
-        event.preventDefault();
-
-        const message = $("#checkoutMessage");
-        message.textContent = "Placing your order...";
-
-        try {
-            const order = await api("checkout/", "POST", {
-                full_name: $("#fullName").value.trim(),
-                phone: $("#phone").value.trim(),
-                address: $("#address").value.trim(),
-                city: $("#city").value.trim(),
-                postal_code: $("#postal").value.trim()
-            });
-
-            await loadCart();
-            alert("Your order #" + order.id + " has been placed!");
-            location.hash = "#/orders";
-
-        } catch(error) {
-            message.textContent = error.message;
-        }
-    };
+function toggleRegister() {
+  registering=!registering;
+  document.getElementById("registerFields").style.display=registering?"block":"none";
+  document.getElementById("accountTitle").textContent=registering?"Create STYLO Account":"Login to STYLO";
+  document.getElementById("toggleAccount").textContent=registering?"Already have an account? Login":"Create an account";
+  document.getElementById("accountMessage").textContent="";
 }
 
-async function renderOrders() {
-    if (!token()) {
-        $("#app").innerHTML =
-            '<h2>Please <a href="#/login">login</a> to see your orders.</h2>';
-        return;
+async function submitAccount() {
+  const email=document.getElementById("email").value.trim();
+  const password=document.getElementById("password").value;
+  const name=document.getElementById("fullName").value.trim();
+
+  try {
+    if(registering) {
+      if(!name) throw new Error("Please enter your name.");
+      const parts=name.split(" ");
+      await api("/auth/register/",{
+        method:"POST",
+        body:JSON.stringify({
+          username:email,email,password,
+          first_name:parts[0],
+          last_name:parts.slice(1).join(" ")
+        })
+      });
+      registering=false;
+      document.getElementById("registerFields").style.display="none";
     }
 
-    try {
-        const result = await api("orders/");
-        const orders = Array.isArray(result) ? result : (result.results || []);
-
-        $("#app").innerHTML = `
-            <h1>My Orders</h1>
-            ${orders.length ? orders.map(order => `
-                <div class="summary">
-                    <h3>Order #${order.id}</h3>
-                    <p>Status: ${escapeHTML(order.status)}</p>
-                    <p>Total: ${money(order.total_amount)}</p>
-                    <p>Date: ${escapeHTML(order.created_at)}</p>
-                    ${(order.items || []).map(item => `
-                        <p>${escapeHTML(item.product_name)} × ${item.quantity}</p>
-                    `).join("")}
-                </div>
-            `).join("") : "<p>You have not placed any orders yet.</p>"}
-        `;
-
-    } catch(error) {
-        $("#app").innerHTML = `<p class="msg">${escapeHTML(error.message)}</p>`;
-    }
+    const tokens=await api("/auth/token/",{
+      method:"POST",
+      body:JSON.stringify({username:email,password})
+    });
+    localStorage.setItem("st-access",tokens.access);
+    localStorage.setItem("st-refresh",tokens.refresh);
+    updateAccount();
+    loadCart();
+    alert("Login successful!");
+  } catch(error) {
+    document.getElementById("accountMessage").textContent=error.message;
+  }
 }
 
-async function route() {
-    const parts = location.hash.replace(/^#\/?/, "").split("/");
-    const page = parts[0] || "home";
-
-    try {
-        if (!products.length) {
-            await loadProducts();
-        }
-
-        if (page === "register") {
-            renderLogin(true);
-        } else if (page === "login") {
-            renderLogin(false);
-        } else if (page === "product") {
-            renderProduct(decodeURIComponent(parts[1] || ""));
-        } else if (page === "cart") {
-            await renderCart();
-        } else if (page === "checkout") {
-            renderCheckout();
-        } else if (page === "orders") {
-            await renderOrders();
-        } else {
-            renderHome();
-        }
-    } catch(error) {
-        $("#app").innerHTML = `
-            <h2>Unable to load the store</h2>
-            <p class="msg">${escapeHTML(error.message)}</p>
-            <p>Check that the API server is running and products exist.</p>
-            <button onclick="location.reload()">Try Again</button>
-        `;
-    }
-
-    updateHeader();
+function updateAccount() {
+  const loggedIn=!!accessToken();
+  document.getElementById("accountTitle").textContent=
+    loggedIn?"Welcome to STYLO":"Login to STYLO";
+  document.getElementById("logoutButton").style.display=loggedIn?"inline-block":"none";
+  document.getElementById("toggleAccount").style.display=loggedIn?"none":"inline";
+  document.getElementById("accountMessage").textContent=
+    loggedIn?"You are logged in.":"";
 }
 
-document.addEventListener("click", event => {
-    const target = event.target;
+function logout() {
+  localStorage.removeItem("st-access");
+  localStorage.removeItem("st-refresh");
+  document.getElementById("cartCount").textContent="0";
+  updateAccount();
+  alert("Logged out.");
+}
 
-    if (target.dataset.add) {
-        addToCart(Number(target.dataset.add));
-    }
+async function placeOrder() {
+  try {
+    const result=await api("/checkout/",{
+      method:"POST",
+      body:JSON.stringify({
+        full_name:document.getElementById("deliveryName").value,
+        phone:document.getElementById("phone").value,
+        address:document.getElementById("address").value,
+        city:document.getElementById("city").value,
+        postal_code:document.getElementById("postalCode").value
+      })
+    });
+    alert("Order placed successfully! Order ID: "+result.id);
+    showSection("orders");
+  } catch(error) {
+    document.getElementById("checkoutMessage").textContent=error.message;
+  }
+}
 
-    if (target.dataset.plus) {
-        changeQuantity(
-            Number(target.dataset.plus),
-            Number(target.dataset.quantity) + 1
-        );
-    }
+async function loadOrders() {
+  if(!accessToken()) {
+    document.getElementById("ordersList").textContent="Please login first.";
+    return;
+  }
+  try {
+    const data=await api("/orders/");
+    const orders=Array.isArray(data)?data:(data.results||[]);
+    document.getElementById("ordersList").innerHTML=orders.length?
+      orders.map(o=>`
+        <div class="cart-row">
+          <div><strong>Order #${o.id}</strong><br>
+          ${escapeHtml(o.status)}</div>
+          <strong>₹${Number(o.total_amount).toFixed(2)}</strong>
+        </div>
+      `).join(""):"No orders yet.";
+  } catch(error) {
+    document.getElementById("ordersList").textContent=error.message;
+  }
+}
 
-    if (target.dataset.minus) {
-        changeQuantity(
-            Number(target.dataset.minus),
-            Number(target.dataset.quantity) - 1
-        );
-    }
-
-    if (target.dataset.remove) {
-        removeItem(Number(target.dataset.remove));
-    }
-});
-
-$("#account").addEventListener("click", event => {
-    if (user && token()) {
-        event.preventDefault();
-
-        if (confirm("Do you want to sign out?")) {
-            localStorage.removeItem("st-access");
-            localStorage.removeItem("st-refresh");
-            localStorage.removeItem("st-user");
-            user = null;
-            cart = {items: [], total: 0};
-            updateHeader();
-            location.hash = "#/";
-        }
-    }
-});
-
-window.addEventListener("hashchange", route);
-
-(async function start() {
-    try {
-        if (token()) {
-            await loadCart();
-        }
-    } catch(error) {
-        cart = {items: [], total: 0};
-    }
-
-    updateHeader();
-    await route();
-})();
+updateAccount();
+loadProducts();
+if(accessToken()) loadCart();
 </script>
 </body>
 </html>
