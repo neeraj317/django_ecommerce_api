@@ -19,7 +19,7 @@ ALLOWED_HOSTS = [
 
 
 INSTALLED_APPS = [
-    # Existing Django applications
+    # Django applications
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -27,7 +27,12 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
+    # Third-party applications
     'rest_framework',
+    'drf_spectacular',
+    'corsheaders',
+
+    # Local applications
     'store',
 ]
 MIDDLEWARE = [
