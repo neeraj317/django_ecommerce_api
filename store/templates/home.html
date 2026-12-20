@@ -1,379 +1,1393 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>STYLO | Wear Your Style</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#faf9f6;color:#171717}
-header{background:#fff;padding:18px 7%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5;border-bottom:1px solid #eee}
-.logo{font-size:28px;font-weight:900;letter-spacing:4px}
-nav{display:flex;gap:24px;align-items:center}
-nav a{color:#222;text-decoration:none;font-size:14px}
-button{cursor:pointer;border:0;padding:12px 18px;background:#171717;color:white;font-weight:bold}
-.hero{margin:25px auto;width:90%;min-height:390px;background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.08)),url('https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1600') center/cover;display:flex;align-items:center;padding:45px;color:white}
-.hero h1{font-size:clamp(38px,6vw,68px);max-width:550px;line-height:1.05}
-.hero p{margin:18px 0;font-size:16px}
-.section{width:90%;margin:55px auto}
-.section-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}
-.section h2{font-size:30px}
-.filters{display:flex;gap:8px;flex-wrap:wrap}
-.filters button{background:#eee;color:#222;border-radius:20px;padding:9px 16px}
-.filters button.active{background:#171717;color:#fff}
-.products{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-.product{background:white;border:1px solid #eee;padding-bottom:16px}
-.product img{width:100%;height:270px;object-fit:cover;background:#eee}
-.product-info{padding:14px}
-.product-info small{color:#777}
-.product-info h3{font-size:16px;margin:8px 0}
-.price{font-weight:bold;margin:10px 0}
-.product-info button{width:100%}
-.panel{display:none;background:#fff;padding:25px;border:1px solid #ddd;margin:20px auto;width:90%;max-width:650px}
-.panel input,.panel textarea{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #ccc}
-.panel h2{margin-bottom:15px}
-.cart-row{display:flex;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid #eee}
-.cart-row button{padding:7px 10px;margin-left:5px}
-footer{text-align:center;background:#171717;color:white;padding:35px;margin-top:50px}
-.notice{margin:12px 0;color:#b42318}
-@media(max-width:900px){.products{grid-template-columns:repeat(2,1fr)}nav{gap:10px}}
-@media(max-width:550px){header{padding:15px 5%;flex-wrap:wrap;gap:15px}.products{grid-template-columns:1fr 1fr;gap:10px}.product img{height:190px}.section{width:94%}.hero{width:94%;min-height:320px;padding:25px}}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #faf9f6;
+    color: #171717;
+}
+
+/* HEADER */
+
+header {
+    background: #fff;
+    padding: 18px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    border-bottom: 1px solid #eee;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: 5px;
+}
+
+nav {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+}
+
+nav a {
+    color: #222;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #b58b5b;
+}
+
+/* HERO SECTION */
+
+.hero {
+    margin: 25px auto;
+    width: 90%;
+    min-height: 440px;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,.65),
+            rgba(0,0,0,.05)
+        ),
+        url("https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1800&q=85")
+        center 45% / cover;
+    display: flex;
+    align-items: center;
+    padding: 50px;
+    color: white;
+    border-radius: 3px;
+}
+
+.hero-content {
+    max-width: 570px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 68px);
+    line-height: 1.05;
+    max-width: 550px;
+}
+
+.hero p {
+    margin: 20px 0;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+button {
+    cursor: pointer;
+    border: 0;
+    padding: 13px 20px;
+    background: #171717;
+    color: white;
+    font-weight: bold;
+    transition: .3s;
+}
+
+button:hover {
+    background: #a47c50;
+}
+
+button:disabled {
+    background: #999;
+    cursor: not-allowed;
+}
+
+/* COLLECTION */
+
+.section {
+    width: 90%;
+    margin: 55px auto;
+}
+
+.section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.section h2 {
+    font-size: 30px;
+}
+
+.filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.filters button {
+    background: #eee;
+    color: #222;
+    border-radius: 22px;
+    padding: 10px 19px;
+}
+
+.filters button.active {
+    background: #171717;
+    color: #fff;
+}
+
+/* PRODUCT GRID */
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.product {
+    background: white;
+    border: 1px solid #eee;
+    padding-bottom: 16px;
+    transition: .3s;
+    overflow: hidden;
+}
+
+.product:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,.08);
+}
+
+.product-image {
+    width: 100%;
+    height: 285px;
+    overflow: hidden;
+    background: #eee;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .4s;
+}
+
+.product:hover .product-image img {
+    transform: scale(1.04);
+}
+
+.product-info {
+    padding: 15px;
+}
+
+.product-info small {
+    color: #a47c50;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.product-info h3 {
+    font-size: 17px;
+    margin: 10px 0;
+}
+
+.product-info p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.price {
+    font-weight: bold;
+    font-size: 19px;
+    margin: 13px 0;
+}
+
+.product-info button {
+    width: 100%;
+    margin-top: 5px;
+}
+
+/* PANELS */
+
+.panel {
+    display: none;
+    background: #fff;
+    padding: 28px;
+    border: 1px solid #ddd;
+    margin: 25px auto;
+    width: 90%;
+    max-width: 650px;
+}
+
+.panel input,
+.panel textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0 15px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+}
+
+.panel textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.panel h2 {
+    margin-bottom: 20px;
+}
+
+.panel label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* CART */
+
+.cart-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+    flex-wrap: wrap;
+}
+
+.cart-row button {
+    padding: 8px 12px;
+    margin: 4px;
+}
+
+.cart-total {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+/* MESSAGE */
+
+.notice {
+    margin: 12px 0;
+    color: #b42318;
+    font-size: 14px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    background: #171717;
+    color: white;
+    padding: 35px;
+    margin-top: 50px;
+}
+
+footer h2 {
+    letter-spacing: 4px;
+}
+
+footer p {
+    margin-top: 12px;
+    color: #ccc;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1050px) {
+    .products {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media(max-width: 750px) {
+    header {
+        padding: 15px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav {
+        gap: 13px;
+        flex-wrap: wrap;
+    }
+
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .hero {
+        width: 94%;
+        min-height: 350px;
+        padding: 30px;
+        background-position: center;
+    }
+
+    .section {
+        width: 94%;
+    }
+
+    .product-image {
+        height: 230px;
+    }
+}
+
+@media(max-width: 480px) {
+    .logo {
+        font-size: 25px;
+    }
+
+    nav {
+        gap: 10px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 9px;
+    }
+
+    .product-image {
+        height: 175px;
+    }
+
+    .product-info {
+        padding: 10px;
+    }
+
+    .product-info h3 {
+        font-size: 14px;
+    }
+
+    .product-info button {
+        font-size: 11px;
+        padding: 10px 5px;
+    }
+
+    .hero {
+        min-height: 310px;
+        padding: 22px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .section h2 {
+        font-size: 25px;
+    }
+}
 </style>
 </head>
+
 <body>
 
+<!-- HEADER -->
+
 <header>
-  <div class="logo">STYLO.</div>
-  <nav>
-    <a href="#" onclick="showSection('shop');return false">Shop</a>
-    <a href="#" onclick="showSection('cart');return false">Cart (<span id="cartCount">0</span>)</a>
-    <a href="#" onclick="showSection('orders');return false">My Orders</a>
-    <a href="#" onclick="showSection('account');return false" id="accountLink">Login</a>
-  </nav>
+
+    <div class="logo">STYLO.</div>
+
+    <nav>
+        <a href="#" onclick="showSection('shop');return false">
+            Shop
+        </a>
+
+        <a href="#" onclick="showSection('cart');return false">
+            Cart (<span id="cartCount">0</span>)
+        </a>
+
+        <a href="#" onclick="showSection('orders');return false">
+            My Orders
+        </a>
+
+        <a href="#" onclick="showSection('account');return false"
+           id="accountLink">
+            Login
+        </a>
+    </nav>
+
 </header>
 
+<!-- HERO / HOMEPAGE IMAGE -->
+
 <section class="hero">
-  <div>
-    <h1>WEAR YOUR STYLE.</h1>
-    <p>Discover your everyday fashion. New looks, new confidence.</p>
-    <button onclick="showSection('shop')">SHOP COLLECTION</button>
-  </div>
+
+    <div class="hero-content">
+
+        <h1>WEAR YOUR STYLE.</h1>
+
+        <p>
+            Discover your everyday fashion.
+            New looks, new confidence.
+            Premium collections for everyone.
+        </p>
+
+        <button onclick="showSection('shop')">
+            SHOP COLLECTION
+        </button>
+
+    </div>
+
 </section>
 
 <main>
+
+<!-- SHOP SECTION -->
+
 <section class="section" id="shop">
-  <div class="section-head">
-    <h2>Our Collection</h2>
-    <div class="filters">
-      <button class="active" onclick="filterProducts('all',this)">All</button>
-      <button onclick="filterProducts('men',this)">Men</button>
-      <button onclick="filterProducts('women',this)">Women</button>
-      <button onclick="filterProducts('accessories',this)">Accessories</button>
+
+    <div class="section-head">
+
+        <h2>Our Collection</h2>
+
+        <div class="filters">
+
+            <button class="active"
+                onclick="filterProducts('all',this)">
+                All
+            </button>
+
+            <button onclick="filterProducts('mens',this)">
+                Mens
+            </button>
+
+            <button onclick="filterProducts('female',this)">
+                Female
+            </button>
+
+            <button onclick="filterProducts('kids',this)">
+                Kids
+            </button>
+
+        </div>
+
     </div>
-  </div>
-  <div id="productGrid" class="products">Loading collection...</div>
+
+    <div id="productGrid" class="products">
+        Loading collection...
+    </div>
+
 </section>
+
+<!-- ACCOUNT -->
 
 <section class="panel" id="account">
-  <h2 id="accountTitle">Login to STYLO</h2>
-  <div id="registerFields" style="display:none">
-    <label>Full name</label><input id="fullName" placeholder="Your name">
-  </div>
-  <label>Email</label><input id="email" type="email" placeholder="Email address">
-  <label>Password</label><input id="password" type="password" placeholder="Password">
-  <p class="notice" id="accountMessage"></p>
-  <button onclick="submitAccount()">Continue</button>
-  <p style="margin-top:15px">
-    <a href="#" onclick="toggleRegister();return false" id="toggleAccount">Create an account</a>
-  </p>
-  <button id="logoutButton" style="display:none;margin-top:12px" onclick="logout()">Logout</button>
+
+    <h2 id="accountTitle">Login to STYLO</h2>
+
+    <div id="registerFields" style="display:none">
+
+        <label>Full name</label>
+
+        <input
+            id="fullName"
+            placeholder="Your name"
+        >
+
+    </div>
+
+    <label>Email</label>
+
+    <input
+        id="email"
+        type="email"
+        placeholder="Email address"
+    >
+
+    <label>Password</label>
+
+    <input
+        id="password"
+        type="password"
+        placeholder="Password"
+    >
+
+    <p class="notice" id="accountMessage"></p>
+
+    <button onclick="submitAccount()">
+        Continue
+    </button>
+
+    <p style="margin-top:15px">
+
+        <a href="#"
+           onclick="toggleRegister();return false"
+           id="toggleAccount">
+            Create an account
+        </a>
+
+    </p>
+
+    <button
+        id="logoutButton"
+        style="display:none;margin-top:12px"
+        onclick="logout()">
+        Logout
+    </button>
+
 </section>
+
+<!-- CART -->
 
 <section class="panel" id="cart">
-  <h2>Your Shopping Bag</h2>
-  <div id="cartItems">Login to view your cart.</div>
-  <h3 id="cartTotal" style="margin:20px 0"></h3>
-  <button onclick="showSection('checkout')">Proceed to Checkout</button>
+
+    <h2>Your Shopping Bag</h2>
+
+    <div id="cartItems">
+        Login to view your cart.
+    </div>
+
+    <h3 id="cartTotal" class="cart-total"></h3>
+
+    <button onclick="showSection('checkout')">
+        Proceed to Checkout
+    </button>
+
 </section>
+
+<!-- CHECKOUT -->
 
 <section class="panel" id="checkout">
-  <h2>Delivery Details</h2>
-  <label>Full name</label><input id="deliveryName" placeholder="Full name">
-  <label>Phone</label><input id="phone" placeholder="Phone number">
-  <label>Address</label><textarea id="address" placeholder="House, street, area"></textarea>
-  <label>City</label><input id="city" placeholder="City">
-  <label>Postal code</label><input id="postalCode" placeholder="PIN code">
-  <p class="notice" id="checkoutMessage"></p>
-  <button onclick="placeOrder()">PLACE ORDER</button>
+
+    <h2>Delivery Details</h2>
+
+    <label>Full name</label>
+
+    <input
+        id="deliveryName"
+        placeholder="Full name"
+    >
+
+    <label>Phone</label>
+
+    <input
+        id="phone"
+        type="tel"
+        placeholder="Phone number"
+    >
+
+    <label>Address</label>
+
+    <textarea
+        id="address"
+        placeholder="House, street, area">
+    </textarea>
+
+    <label>City</label>
+
+    <input
+        id="city"
+        placeholder="City"
+    >
+
+    <label>Postal code</label>
+
+    <input
+        id="postalCode"
+        placeholder="PIN code"
+    >
+
+    <p class="notice" id="checkoutMessage"></p>
+
+    <button onclick="placeOrder()">
+        PLACE ORDER
+    </button>
+
 </section>
+
+<!-- ORDERS -->
 
 <section class="panel" id="orders">
-  <h2>My Orders</h2>
-  <div id="ordersList">Login to see your orders.</div>
+
+    <h2>My Orders</h2>
+
+    <div id="ordersList">
+        Login to see your orders.
+    </div>
+
 </section>
+
 </main>
 
+<!-- FOOTER -->
+
 <footer>
-  <h2>STYLO.</h2>
-  <p style="margin-top:12px">Wear Your Style. Everyday.</p>
+
+    <h2>STYLO.</h2>
+
+    <p>Wear Your Style. Everyday.</p>
+
+    <p>© 2026 STYLO. All rights reserved.</p>
+
 </footer>
 
 <script>
+
+/* API CONFIGURATION */
+
 const API = "/api";
+
 let products = [];
+
 let selectedCategory = "all";
+
 let registering = false;
 
-const accessToken = () => localStorage.getItem("st-access");
+const accessToken = () =>
+    localStorage.getItem("st-access");
 
-async function api(path, options={}) {
-  const headers = {"Content-Type":"application/json", ...(options.headers || {})};
-  if(accessToken()) headers.Authorization = "Bearer " + accessToken();
 
-  const response = await fetch(API + path, {...options, headers});
-  const data = await response.json().catch(()=>({}));
+/* CATEGORY NORMALIZATION */
 
-  if(!response.ok) {
-    const message = data.detail || data.error ||
-      Object.values(data).flat().join(" ") || "Something went wrong";
-    throw new Error(message);
-  }
-  return data;
-}
+function normalizeCategory(name) {
 
-function showSection(id) {
-  document.querySelectorAll(".panel").forEach(p=>p.style.display="none");
-  if(id==="shop") {
-    document.getElementById("shop").scrollIntoView({behavior:"smooth"});
-    return;
-  }
-  document.getElementById(id).style.display="block";
-  document.getElementById(id).scrollIntoView({behavior:"smooth"});
-  if(id==="cart") loadCart();
-  if(id==="orders") loadOrders();
-  if(id==="account") updateAccount();
-}
+    const category = String(name || "")
+        .trim()
+        .toLowerCase();
 
-async function loadProducts() {
-  try {
-    const data = await api("/products/");
-    products = Array.isArray(data) ? data : (data.results || []);
-    renderProducts();
-  } catch(error) {
-    document.getElementById("productGrid").textContent = error.message;
-  }
-}
-
-function renderProducts() {
-  const list = selectedCategory==="all" ? products :
-    products.filter(p=>(p.category_name || "").toLowerCase()===selectedCategory);
-
-  const grid = document.getElementById("productGrid");
-  if(!list.length) {
-    grid.innerHTML="<p>No products found. Please check back soon.</p>";
-    return;
-  }
-
-  grid.innerHTML = list.map(p=>`
-    <article class="product">
-      <img src="${escapeHtml(p.image_url || "")}" alt="${escapeHtml(p.name)}"
-        onerror="this.style.display='none'">
-      <div class="product-info">
-        <small>${escapeHtml(p.category_name || "STYLO COLLECTION")}</small>
-        <h3>${escapeHtml(p.name)}</h3>
-        <p>${escapeHtml(p.description || "")}</p>
-        <div class="price">₹${Number(p.price).toFixed(2)}</div>
-        <button onclick="addToCart(${p.id})" ${p.stock<1?"disabled":""}>
-          ${p.stock<1?"OUT OF STOCK":"ADD TO BAG"}
-        </button>
-      </div>
-    </article>
-  `).join("");
-}
-
-function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, c=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[c]));
-}
-
-function filterProducts(category, button) {
-  selectedCategory=category;
-  document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
-  button.classList.add("active");
-  renderProducts();
-}
-
-async function addToCart(productId) {
-  if(!accessToken()) {
-    alert("Please login first.");
-    showSection("account");
-    return;
-  }
-  try {
-    await api("/cart/", {
-      method:"POST",
-      body:JSON.stringify({product_id:productId, quantity:1})
-    });
-    await loadCart();
-    alert("Product added to your bag!");
-  } catch(error) {
-    alert(error.message);
-  }
-}
-
-async function loadCart() {
-  if(!accessToken()) {
-    document.getElementById("cartItems").textContent="Please login to view your cart.";
-    return;
-  }
-  try {
-    const cart=await api("/cart/");
-    const items=cart.items || [];
-    document.getElementById("cartCount").textContent=
-      items.reduce((sum,item)=>sum+item.quantity,0);
-    document.getElementById("cartTotal").textContent=
-      "Total: ₹"+Number(cart.total || 0).toFixed(2);
-
-    document.getElementById("cartItems").innerHTML=items.length ? items.map(item=>`
-      <div class="cart-row">
-        <div>
-          <strong>${escapeHtml(item.product.name)}</strong><br>
-          ₹${Number(item.product.price).toFixed(2)} × ${item.quantity}
-        </div>
-        <div>
-          <button onclick="changeQuantity(${item.id},${item.quantity-1})">−</button>
-          <button onclick="changeQuantity(${item.id},${item.quantity+1})">+</button>
-          <button onclick="removeItem(${item.id})">Remove</button>
-        </div>
-      </div>
-    `).join("") : "Your shopping bag is empty.";
-  } catch(error) {
-    document.getElementById("cartItems").textContent=error.message;
-  }
-}
-
-async function changeQuantity(id, quantity) {
-  try {
-    if(quantity<1) return removeItem(id);
-    await api("/cart/items/"+id+"/",{
-      method:"PATCH",body:JSON.stringify({quantity})
-    });
-    loadCart();
-  } catch(error) { alert(error.message); }
-}
-
-async function removeItem(id) {
-  try {
-    await api("/cart/items/"+id+"/",{method:"DELETE"});
-    loadCart();
-  } catch(error) { alert(error.message); }
-}
-
-function toggleRegister() {
-  registering=!registering;
-  document.getElementById("registerFields").style.display=registering?"block":"none";
-  document.getElementById("accountTitle").textContent=registering?"Create STYLO Account":"Login to STYLO";
-  document.getElementById("toggleAccount").textContent=registering?"Already have an account? Login":"Create an account";
-  document.getElementById("accountMessage").textContent="";
-}
-
-async function submitAccount() {
-  const email=document.getElementById("email").value.trim();
-  const password=document.getElementById("password").value;
-  const name=document.getElementById("fullName").value.trim();
-
-  try {
-    if(registering) {
-      if(!name) throw new Error("Please enter your name.");
-      const parts=name.split(" ");
-      await api("/auth/register/",{
-        method:"POST",
-        body:JSON.stringify({
-          username:email,email,password,
-          first_name:parts[0],
-          last_name:parts.slice(1).join(" ")
-        })
-      });
-      registering=false;
-      document.getElementById("registerFields").style.display="none";
+    if ([
+        "gents",
+        "men",
+        "mens",
+        "men's",
+        "male"
+    ].includes(category)) {
+        return "mens";
     }
 
-    const tokens=await api("/auth/token/",{
-      method:"POST",
-      body:JSON.stringify({username:email,password})
-    });
-    localStorage.setItem("st-access",tokens.access);
-    localStorage.setItem("st-refresh",tokens.refresh);
-    updateAccount();
-    loadCart();
-    alert("Login successful!");
-  } catch(error) {
-    document.getElementById("accountMessage").textContent=error.message;
-  }
+    if ([
+        "ladies",
+        "lady",
+        "female",
+        "women",
+        "womens",
+        "women's"
+    ].includes(category)) {
+        return "female";
+    }
+
+    if ([
+        "kids",
+        "children",
+        "child"
+    ].includes(category)) {
+        return "kids";
+    }
+
+    return category;
 }
+
+
+/* DEFAULT PRODUCT IMAGES */
+
+function getFallbackImage(categoryName) {
+
+    const category = normalizeCategory(categoryName);
+
+    const images = {
+
+        mens:
+        "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=700&q=80",
+
+        female:
+        "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=700&q=80",
+
+        kids:
+        "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=700&q=80",
+
+        accessories:
+        "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=700&q=80"
+
+    };
+
+    return images[category] ||
+        "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80";
+}
+
+
+/* SAFE HTML */
+
+function escapeHtml(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    }[c]));
+
+}
+
+
+/* API HELPER */
+
+async function api(path, options = {}) {
+
+    const headers = {
+        "Content-Type": "application/json",
+        ...(options.headers || {})
+    };
+
+    if (accessToken()) {
+        headers.Authorization = "Bearer " + accessToken();
+    }
+
+    const response = await fetch(API + path, {
+        ...options,
+        headers
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+
+        const message =
+            data.detail ||
+            data.error ||
+            Object.values(data).flat().join(" ") ||
+            "Something went wrong";
+
+        throw new Error(message);
+
+    }
+
+    return data;
+
+}
+
+
+/* SECTION NAVIGATION */
+
+function showSection(id) {
+
+    document.querySelectorAll(".panel").forEach(p => {
+        p.style.display = "none";
+    });
+
+    if (id === "shop") {
+
+        document.getElementById("shop")
+            .scrollIntoView({ behavior: "smooth" });
+
+        return;
+    }
+
+    const panel = document.getElementById(id);
+
+    if (!panel) return;
+
+    panel.style.display = "block";
+
+    panel.scrollIntoView({ behavior: "smooth" });
+
+    if (id === "cart") loadCart();
+
+    if (id === "orders") loadOrders();
+
+    if (id === "account") updateAccount();
+
+}
+
+
+/* LOAD PRODUCTS */
+
+async function loadProducts() {
+
+    try {
+
+        const data = await api("/products/");
+
+        products = Array.isArray(data)
+            ? data
+            : (data.results || []);
+
+        renderProducts();
+
+    } catch (error) {
+
+        document.getElementById("productGrid").textContent =
+            error.message;
+
+    }
+
+}
+
+
+/* RENDER PRODUCTS */
+
+function renderProducts() {
+
+    const list = selectedCategory === "all"
+        ? products
+        : products.filter(p =>
+            normalizeCategory(p.category_name) === selectedCategory
+        );
+
+    const grid = document.getElementById("productGrid");
+
+    if (!list.length) {
+
+        grid.innerHTML =
+            "<p>No products found. Please check back soon.</p>";
+
+        return;
+
+    }
+
+    grid.innerHTML = list.map(p => {
+
+        const category = p.category_name || "";
+
+        const fallback = getFallbackImage(category);
+
+        const image = p.image_url || fallback;
+
+        const outOfStock = Number(p.stock) < 1;
+
+        return `
+
+        <article class="product">
+
+            <div class="product-image">
+
+                <img
+                    src="${escapeHtml(image)}"
+                    alt="${escapeHtml(p.name)}"
+                    loading="lazy"
+                    onerror="this.onerror=null;this.src='${fallback}'"
+                >
+
+            </div>
+
+            <div class="product-info">
+
+                <small>
+                    ${escapeHtml(category || "STYLO COLLECTION")}
+                </small>
+
+                <h3>
+                    ${escapeHtml(p.name)}
+                </h3>
+
+                <p>
+                    ${escapeHtml(p.description || "")}
+                </p>
+
+                <div class="price">
+                    ₹${Number(p.price).toFixed(2)}
+                </div>
+
+                <button
+                    onclick="addToCart(${Number(p.id)})"
+                    ${outOfStock ? "disabled" : ""}
+                >
+                    ${outOfStock
+                        ? "OUT OF STOCK"
+                        : "ADD TO BAG"}
+                </button>
+
+            </div>
+
+        </article>
+
+        `;
+
+    }).join("");
+
+}
+
+
+/* FILTER PRODUCTS */
+
+function filterProducts(category, button) {
+
+    selectedCategory = category;
+
+    document.querySelectorAll(".filters button")
+        .forEach(b => b.classList.remove("active"));
+
+    button.classList.add("active");
+
+    renderProducts();
+
+}
+
+
+/* ADD TO CART */
+
+async function addToCart(productId) {
+
+    if (!accessToken()) {
+
+        alert("Please login first.");
+
+        showSection("account");
+
+        return;
+
+    }
+
+    try {
+
+        await api("/cart/", {
+
+            method: "POST",
+
+            body: JSON.stringify({
+                product_id: productId,
+                quantity: 1
+            })
+
+        });
+
+        await loadCart();
+
+        alert("Product added to your bag!");
+
+    } catch (error) {
+
+        alert(error.message);
+
+    }
+
+}
+
+
+/* LOAD CART */
+
+async function loadCart() {
+
+    if (!accessToken()) {
+
+        document.getElementById("cartItems").textContent =
+            "Please login to view your cart.";
+
+        document.getElementById("cartCount").textContent = "0";
+
+        document.getElementById("cartTotal").textContent = "";
+
+        return;
+
+    }
+
+    try {
+
+        const cart = await api("/cart/");
+
+        const items = cart.items || [];
+
+        document.getElementById("cartCount").textContent =
+            items.reduce((sum, item) =>
+                sum + Number(item.quantity), 0
+            );
+
+        document.getElementById("cartTotal").textContent =
+            "Total: ₹" + Number(cart.total || 0).toFixed(2);
+
+        document.getElementById("cartItems").innerHTML =
+            items.length
+                ? items.map(item => `
+
+                    <div class="cart-row">
+
+                        <div>
+
+                            <strong>
+                                ${escapeHtml(item.product.name)}
+                            </strong>
+
+                            <br>
+
+                            ₹${Number(item.product.price).toFixed(2)}
+                            × ${item.quantity}
+
+                        </div>
+
+                        <div>
+
+                            <button onclick="changeQuantity(
+                                ${item.id},
+                                ${item.quantity - 1}
+                            )">−</button>
+
+                            <button onclick="changeQuantity(
+                                ${item.id},
+                                ${item.quantity + 1}
+                            )">+</button>
+
+                            <button onclick="removeItem(${item.id})">
+                                Remove
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                `).join("")
+                : "Your shopping bag is empty.";
+
+    } catch (error) {
+
+        document.getElementById("cartItems").textContent =
+            error.message;
+
+    }
+
+}
+
+
+/* CHANGE QUANTITY */
+
+async function changeQuantity(id, quantity) {
+
+    try {
+
+        if (quantity < 1) {
+            return removeItem(id);
+        }
+
+        await api("/cart/items/" + id + "/", {
+
+            method: "PATCH",
+
+            body: JSON.stringify({ quantity })
+
+        });
+
+        loadCart();
+
+    } catch (error) {
+
+        alert(error.message);
+
+    }
+
+}
+
+
+/* REMOVE CART ITEM */
+
+async function removeItem(id) {
+
+    try {
+
+        await api("/cart/items/" + id + "/", {
+            method: "DELETE"
+        });
+
+        loadCart();
+
+    } catch (error) {
+
+        alert(error.message);
+
+    }
+
+}
+
+
+/* REGISTER / LOGIN TOGGLE */
+
+function toggleRegister() {
+
+    registering = !registering;
+
+    document.getElementById("registerFields").style.display =
+        registering ? "block" : "none";
+
+    document.getElementById("accountTitle").textContent =
+        registering
+            ? "Create STYLO Account"
+            : "Login to STYLO";
+
+    document.getElementById("toggleAccount").textContent =
+        registering
+            ? "Already have an account? Login"
+            : "Create an account";
+
+    document.getElementById("accountMessage").textContent = "";
+
+}
+
+
+/* ACCOUNT SUBMISSION */
+
+async function submitAccount() {
+
+    const email =
+        document.getElementById("email").value.trim();
+
+    const password =
+        document.getElementById("password").value;
+
+    const name =
+        document.getElementById("fullName").value.trim();
+
+    try {
+
+        if (!email || !password) {
+            throw new Error("Please enter email and password.");
+        }
+
+        if (registering) {
+
+            if (!name) {
+                throw new Error("Please enter your name.");
+            }
+
+            const parts = name.split(/\s+/);
+
+            await api("/auth/register/", {
+
+                method: "POST",
+
+                body: JSON.stringify({
+
+                    username: email,
+                    email,
+                    password,
+
+                    first_name: parts[0],
+
+                    last_name: parts.slice(1).join(" ")
+
+                })
+
+            });
+
+            registering = false;
+
+            document.getElementById("registerFields")
+                .style.display = "none";
+
+        }
+
+        const tokens = await api("/auth/token/", {
+
+            method: "POST",
+
+            body: JSON.stringify({
+                username: email,
+                password
+            })
+
+        });
+
+        localStorage.setItem("st-access", tokens.access);
+
+        localStorage.setItem("st-refresh", tokens.refresh);
+
+        updateAccount();
+
+        loadCart();
+
+        alert("Login successful!");
+
+        showSection("shop");
+
+    } catch (error) {
+
+        document.getElementById("accountMessage")
+            .textContent = error.message;
+
+    }
+
+}
+
+
+/* UPDATE ACCOUNT */
 
 function updateAccount() {
-  const loggedIn=!!accessToken();
-  document.getElementById("accountTitle").textContent=
-    loggedIn?"Welcome to STYLO":"Login to STYLO";
-  document.getElementById("logoutButton").style.display=loggedIn?"inline-block":"none";
-  document.getElementById("toggleAccount").style.display=loggedIn?"none":"inline";
-  document.getElementById("accountMessage").textContent=
-    loggedIn?"You are logged in.":"";
+
+    const loggedIn = !!accessToken();
+
+    document.getElementById("accountTitle").textContent =
+        loggedIn
+            ? "Welcome to STYLO"
+            : "Login to STYLO";
+
+    document.getElementById("logoutButton").style.display =
+        loggedIn ? "inline-block" : "none";
+
+    document.getElementById("toggleAccount").style.display =
+        loggedIn ? "none" : "inline";
+
+    document.getElementById("accountLink").textContent =
+        loggedIn ? "Account" : "Login";
+
+    document.getElementById("accountMessage").textContent =
+        loggedIn ? "You are logged in." : "";
+
 }
+
+
+/* LOGOUT */
 
 function logout() {
-  localStorage.removeItem("st-access");
-  localStorage.removeItem("st-refresh");
-  document.getElementById("cartCount").textContent="0";
-  updateAccount();
-  alert("Logged out.");
+
+    localStorage.removeItem("st-access");
+
+    localStorage.removeItem("st-refresh");
+
+    document.getElementById("cartCount").textContent = "0";
+
+    updateAccount();
+
+    alert("Logged out.");
+
+    showSection("shop");
+
 }
+
+
+/* PLACE ORDER */
 
 async function placeOrder() {
-  try {
-    const result=await api("/checkout/",{
-      method:"POST",
-      body:JSON.stringify({
-        full_name:document.getElementById("deliveryName").value,
-        phone:document.getElementById("phone").value,
-        address:document.getElementById("address").value,
-        city:document.getElementById("city").value,
-        postal_code:document.getElementById("postalCode").value
-      })
-    });
-    alert("Order placed successfully! Order ID: "+result.id);
-    showSection("orders");
-  } catch(error) {
-    document.getElementById("checkoutMessage").textContent=error.message;
-  }
+
+    try {
+
+        if (!accessToken()) {
+            throw new Error("Please login first.");
+        }
+
+        const result = await api("/checkout/", {
+
+            method: "POST",
+
+            body: JSON.stringify({
+
+                full_name:
+                    document.getElementById("deliveryName").value.trim(),
+
+                phone:
+                    document.getElementById("phone").value.trim(),
+
+                address:
+                    document.getElementById("address").value.trim(),
+
+                city:
+                    document.getElementById("city").value.trim(),
+
+                postal_code:
+                    document.getElementById("postalCode").value.trim()
+
+            })
+
+        });
+
+        alert(
+            "Order placed successfully! Order ID: " + result.id
+        );
+
+        document.getElementById("checkoutMessage").textContent = "";
+
+        loadOrders();
+
+        showSection("orders");
+
+    } catch (error) {
+
+        document.getElementById("checkoutMessage")
+            .textContent = error.message;
+
+    }
+
 }
+
+
+/* LOAD ORDERS */
 
 async function loadOrders() {
-  if(!accessToken()) {
-    document.getElementById("ordersList").textContent="Please login first.";
-    return;
-  }
-  try {
-    const data=await api("/orders/");
-    const orders=Array.isArray(data)?data:(data.results||[]);
-    document.getElementById("ordersList").innerHTML=orders.length?
-      orders.map(o=>`
-        <div class="cart-row">
-          <div><strong>Order #${o.id}</strong><br>
-          ${escapeHtml(o.status)}</div>
-          <strong>₹${Number(o.total_amount).toFixed(2)}</strong>
-        </div>
-      `).join(""):"No orders yet.";
-  } catch(error) {
-    document.getElementById("ordersList").textContent=error.message;
-  }
+
+    if (!accessToken()) {
+
+        document.getElementById("ordersList").textContent =
+            "Please login first.";
+
+        return;
+
+    }
+
+    try {
+
+        const data = await api("/orders/");
+
+        const orders = Array.isArray(data)
+            ? data
+            : (data.results || []);
+
+        document.getElementById("ordersList").innerHTML =
+            orders.length
+
+                ? orders.map(o => `
+
+                    <div class="cart-row">
+
+                        <div>
+
+                            <strong>
+                                Order #${o.id}
+                            </strong>
+
+                            <br>
+
+                            ${escapeHtml(o.status)}
+
+                        </div>
+
+                        <strong>
+                            ₹${Number(o.total_amount).toFixed(2)}
+                        </strong>
+
+                    </div>
+
+                `).join("")
+
+                : "No orders yet.";
+
+    } catch (error) {
+
+        document.getElementById("ordersList").textContent =
+            error.message;
+
+    }
+
 }
 
+
+/* INITIALIZE */
+
 updateAccount();
+
 loadProducts();
-if(accessToken()) loadCart();
+
+if (accessToken()) {
+    loadCart();
+}
+
 </script>
+
 </body>
 </html>
