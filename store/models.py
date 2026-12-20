@@ -42,7 +42,9 @@ class Product(models.Model):
 
 class Cart(models.Model):
     user = models.OneToOneField(
-        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="cart"
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="cart",
     )
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -51,7 +53,9 @@ class Cart(models.Model):
 
 
 class CartItem(models.Model):
-    cart = models.ForeignKey(Cart, on_delete=models.CASCADE, related_name="items")
+    cart = models.ForeignKey(
+        Cart, on_delete=models.CASCADE, related_name="items"
+    )
     product = models.ForeignKey(Product, on_delete=models.CASCADE)
     quantity = models.PositiveIntegerField(default=1)
 
@@ -73,14 +77,20 @@ class Order(models.Model):
     ]
 
     user = models.ForeignKey(
-        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="orders"
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="orders",
     )
     full_name = models.CharField(max_length=160)
     phone = models.CharField(max_length=20)
     address = models.TextField()
     city = models.CharField(max_length=100)
     postal_code = models.CharField(max_length=12)
-    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default="pending")
+    status = models.CharField(
+        max_length=20,
+        choices=STATUS_CHOICES,
+        default="pending",
+    )
     total_amount = models.DecimalField(max_digits=12, decimal_places=2)
     created_at = models.DateTimeField(auto_now_add=True)
 
@@ -89,7 +99,9 @@ class Order(models.Model):
 
 
 class OrderItem(models.Model):
-    order = models.ForeignKey(Order, on_delete=models.CASCADE, related_name="items")
+    order = models.ForeignKey(
+        Order, on_delete=models.CASCADE, related_name="items"
+    )
     product = models.ForeignKey(
         Product, on_delete=models.SET_NULL, null=True, blank=True
     )
@@ -101,7 +113,7 @@ class OrderItem(models.Model):
     def line_total(self):
         return self.unit_price * self.quantity
 
-    
+
 class Payment(models.Model):
     STATUS_CHOICES = [
         ("created", "Created"),
@@ -118,7 +130,10 @@ class Payment(models.Model):
     )
     razorpay_order_id = models.CharField(max_length=100, unique=True)
     razorpay_payment_id = models.CharField(
-        max_length=100, unique=True, null=True, blank=True
+        max_length=100,
+        unique=True,
+        null=True,
+        blank=True,
     )
     amount = models.DecimalField(max_digits=12, decimal_places=2)
     currency = models.CharField(max_length=10, default="INR")
@@ -145,6 +160,7 @@ class VisitorEvent(models.Model):
     ]
 
     event_type = models.CharField(max_length=20, choices=EVENT_CHOICES)
+
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.SET_NULL,
@@ -166,7 +182,10 @@ class VisitorEvent(models.Model):
         blank=True,
         related_name="visitor_events",
     )
-    session_key = models.CharField(max_length=100, blank=True, db_index=True)
+
+    session_key = models.CharField(
+        max_length=100, blank=True, db_index=True
+    )
     page_path = models.CharField(max_length=500, blank=True)
     metadata = models.JSONField(default=dict, blank=True)
     created_at = models.DateTimeField(auto_now_add=True, db_index=True)
