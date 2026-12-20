@@ -2,13 +2,12 @@ from django.shortcuts import get_object_or_404, render
 from django.db import transaction
 
 from rest_framework import generics, permissions, status, viewsets
-from rest_framework.response import Response
 from rest_framework.views import APIView
+from rest_framework.response import Response
 
 from drf_spectacular.utils import extend_schema
 
 from .models import Category, Product, Cart, CartItem, Order
-
 from .serializers import (
     RegisterSerializer,
     CategorySerializer,
@@ -18,49 +17,42 @@ from .serializers import (
     OrderSerializer,
     CheckoutSerializer,
 )
-
 from .permissions import IsAdminOrReadOnly
 
 
-# User Registration
 class RegisterView(generics.CreateAPIView):
     serializer_class = RegisterSerializer
     permission_classes = [permissions.AllowAny]
 
 
-# Categories API
 class CategoryViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Category.objects.all()
     serializer_class = CategorySerializer
     permission_classes = [permissions.AllowAny]
 
 
-# Products API
 class ProductViewSet(viewsets.ModelViewSet):
-    queryset = Product.objects.filter(
-        is_active=True
-    ).select_related("category")
-
     serializer_class = ProductSerializer
     permission_classes = [IsAdminOrReadOnly]
     lookup_field = "slug"
 
     def get_queryset(self):
-        qs = super().get_queryset()
+        queryset = Product.objects.filter(
+            is_active=True
+        ).select_related("category")
 
         category = self.request.query_params.get("category")
         search = self.request.query_params.get("search")
 
         if category:
-            qs = qs.filter(category__slug=category)
+            queryset = queryset.filter(category__slug=category)
 
         if search:
-            qs = qs.filter(name__icontains=search)
+            queryset = queryset.filter(name__icontains=search)
 
-        return qs
+        return queryset
 
 
-# Cart API
 class CartView(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
@@ -94,23 +86,20 @@ class CartView(APIView):
         )
 
         if not created:
-            item.quantity += quantity
+            new_quantity = item.quantity + quantity
 
-            if item.quantity > product.stock:
+            if new_quantity > product.stock:
                 return Response(
                     {"detail": "Requested quantity exceeds available stock."},
                     status=status.HTTP_400_BAD_REQUEST,
                 )
 
+            item.quantity = new_quantity
             item.save(update_fields=["quantity"])
 
-        return Response(
-            CartSerializer(cart).data,
-            status=status.HTTP_200_OK,
-        )
+        return Response(CartSerializer(cart).data)
 
 
-# Update or Delete Cart Item
 class CartItemDetailView(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
@@ -123,7 +112,11 @@ class CartItemDetailView(APIView):
 
         quantity = request.data.get("quantity")
 
-        if not isinstance(quantity, int) or quantity < 1:
+        if (
+            not isinstance(quantity, int)
+            or isinstance(quantity, bool)
+            or quantity < 1
+        ):
             return Response(
                 {"detail": "quantity must be a positive integer."},
                 status=status.HTTP_400_BAD_REQUEST,
@@ -153,7 +146,6 @@ class CartItemDetailView(APIView):
         return Response(CartSerializer(cart).data)
 
 
-# Checkout API
 class CheckoutView(generics.CreateAPIView):
     serializer_class = CheckoutSerializer
     permission_classes = [permissions.IsAuthenticated]
@@ -183,7 +175,6 @@ class CheckoutView(generics.CreateAPIView):
         )
 
 
-# Orders API
 class OrderViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = OrderSerializer
     permission_classes = [permissions.IsAuthenticated]
@@ -194,12 +185,5 @@ class OrderViewSet(viewsets.ReadOnlyModelViewSet):
         ).prefetch_related("items")
 
 
-# Website Home Page
 def home_page(request):
-    products = Product.objects.filter(is_active=True)
-
-    return render(
-        request,
-        "home.html",
-        {"products": products},
-    )
+    return render(request, "home.html")

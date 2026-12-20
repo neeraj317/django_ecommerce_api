@@ -1,5 +1,4 @@
 {% load static %}
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,206 +6,577 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>STYLO – Fashion Store</title>
 <style>
-:root{--ink:#111;--muted:#6b6b6b;--line:#e4e4e4;--bg:#fff;--soft:#f5f4f2;--red:#d4001a}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
-a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
-img{display:block;width:100%;height:100%;object-fit:cover;background:var(--soft)}
-:focus-visible{outline:3px solid #e0a100;outline-offset:2px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-.promo{background:var(--ink);color:#fff;text-align:center;font-size:.82rem;padding:8px}
-header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:28px;height:64px}
-.logo{font-weight:900;font-size:1.6rem;letter-spacing:.04em;color:var(--red)}
-nav{display:flex;gap:22px;font-size:.95rem}nav a:hover,nav a.on{text-decoration:underline;text-underline-offset:6px}
-.tools{margin-left:auto;display:flex;gap:18px;align-items:center;font-size:.92rem}
-.tools input{padding:8px 12px;border:1px solid var(--line);width:170px;font:inherit}
-.badge{background:var(--red);color:#fff;border-radius:99px;font-size:.72rem;padding:1px 7px;margin-left:4px}
-.hero{position:relative;height:min(78vh,620px);background:var(--soft)}
-.hero .txt{position:absolute;left:5%;bottom:12%;max-width:480px;color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.45)}
-.hero h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.02}
-.hero p{margin:12px 0 22px}
-.btn{display:inline-block;background:#fff;color:var(--ink);padding:13px 28px;font-weight:700;border:1px solid var(--ink);margin-right:8px}
-.btn.dark{background:var(--ink);color:#fff}.btn:hover{background:var(--red);color:#fff;border-color:var(--red)}
-.btn.full{width:100%;text-align:center;margin:0}
-h2{font-size:1.5rem;margin:44px 0 18px}
-.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.cat{position:relative;aspect-ratio:3/4;overflow:hidden}
-.cat span{position:absolute;left:14px;bottom:14px;background:#fff;padding:8px 18px;font-weight:700}
-.cat img{transition:transform .4s}.cat:hover img{transform:scale(1.05)}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 16px}
-.pc .im{aspect-ratio:3/4;position:relative;overflow:hidden}
-.heart{position:absolute;top:10px;right:10px;background:#fff;width:34px;height:34px;border-radius:50%;font-size:1.1rem}
-.sale{position:absolute;left:0;bottom:10px;background:var(--red);color:#fff;font-size:.75rem;font-weight:700;padding:3px 10px}
-.pc h3{font-size:.95rem;font-weight:400;margin-top:8px}.pc b{margin-right:8px}.pc s{color:var(--muted);font-size:.88rem}
-.top{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:10px}
-.top select{padding:8px;border:1px solid var(--line);font:inherit}
-.crumbs{font-size:.85rem;color:var(--muted);margin:20px 0}
-.pd{display:grid;grid-template-columns:1.1fr 1fr;gap:44px;margin-bottom:50px}
-.pd .big{aspect-ratio:3/4}
-.pd h1{font-size:1.8rem}.pd .pr{font-size:1.3rem;margin:10px 0 20px}
-.sizes{display:flex;gap:8px;margin:10px 0 24px;flex-wrap:wrap}
-.sz{min-width:50px;padding:10px;border:1px solid var(--line)}.sz[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.auth{max-width:420px;margin:50px auto;padding:30px;border:1px solid var(--line)}
-.auth h1{margin-bottom:6px}.auth label{display:block;margin:14px 0 4px;font-size:.88rem}
-.auth input,.co input,.co textarea{width:100%;padding:12px;border:1px solid #bbb;font:inherit}
-.auth .btn{margin:20px 0 0}.msg{color:var(--red);font-size:.85rem;min-height:1.2em;margin-top:8px}
-.co{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;margin:30px 0 50px}
-.co label{display:block;margin:12px 0 4px;font-size:.88rem}
-.sum{background:var(--soft);padding:22px;align-self:start}
-.row{display:flex;justify-content:space-between;padding:6px 0}.row.t{font-weight:700;border-top:1px solid #ccc;margin-top:8px;padding-top:12px}
-.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:.2s;z-index:30}.ov.on{opacity:1;pointer-events:auto}
-.dr{position:fixed;top:0;right:0;height:100%;width:min(410px,100%);background:#fff;z-index:40;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column}.dr.on{transform:none}
-.dh{display:flex;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line);font-weight:700}
-.ln{flex:1;overflow:auto;padding:6px 20px}
-.li{display:grid;grid-template-columns:70px 1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:.9rem}
-.li .t{width:70px;height:92px}.li button{color:var(--red);font-size:.8rem}
-.qb{display:inline-flex;border:1px solid var(--line);margin-top:6px}.qb button{width:26px;height:26px}.qb span{min-width:24px;text-align:center}
-.df{padding:18px 20px;border-top:1px solid var(--line)}
-.ok{text-align:center;padding:90px 0}
-footer{background:var(--soft);margin-top:60px;padding:40px 0 24px;font-size:.9rem}
-.fc{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px}footer h4{margin-bottom:10px}footer li{list-style:none;margin:6px 0;color:var(--muted)}
-.cp{margin-top:26px;color:var(--muted);font-size:.82rem}
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;opacity:0;transition:.25s;z-index:60;pointer-events:none}.toast.on{opacity:1}
-@media(max-width:860px){nav{display:none}.cats,.grid{grid-template-columns:1fr 1fr}.pd,.co{grid-template-columns:1fr}.fc{grid-template-columns:1fr 1fr}.tools input{display:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+body{font-family:Arial,sans-serif;color:#171717;line-height:1.5}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font:inherit}
+header{position:sticky;top:0;background:white;border-bottom:1px solid #ddd;z-index:5}
+.wrap{max-width:1200px;margin:auto;padding:15px 20px}
+.bar{display:flex;align-items:center;gap:25px}
+.logo{font-size:27px;font-weight:bold;color:#d4001a}
+nav{display:flex;gap:20px}
+.tools{margin-left:auto;display:flex;gap:15px;align-items:center}
+input,textarea{padding:11px;border:1px solid #bbb;width:100%;font:inherit}
+button,.btn{padding:11px 20px;border:0;background:#171717;color:white;display:inline-block}
+.btn{margin-top:12px}
+.red{background:#d4001a}
+h1,h2{margin:25px 0 15px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.product{border:1px solid #eee;padding:10px}
+.product img{width:100%;height:260px;object-fit:cover;background:#eee}
+.product h3{font-size:16px;margin:8px 0}
+.price{font-weight:bold}
+.form{max-width:450px;margin:35px auto;padding:25px;border:1px solid #ddd}
+.form label{display:block;margin-top:14px}
+.form button{width:100%;margin-top:18px}
+.msg{color:#c00;margin-top:10px;overflow-wrap:anywhere}
+.cartitem{display:flex;justify-content:space-between;gap:15px;padding:14px 0;border-bottom:1px solid #ddd}
+.cartitem button{padding:5px 10px;margin:3px}
+.summary{background:#f5f5f5;padding:20px;margin-top:20px}
+footer{margin-top:60px;padding:35px;background:#f5f5f5}
+.muted{color:#777}
+@media(max-width:750px){
+ .grid{grid-template-columns:repeat(2,1fr)}
+ nav{display:none}
+ .bar{gap:10px}
+ .tools{gap:8px}
+ .product img{height:200px}
+}
 </style>
 </head>
 <body>
-<div class="promo">Free delivery on orders above ₹999 · Members get extra 10% off</div>
-<header><div class="wrap bar">
-  <a href="#/" class="logo">STYLO</a>
-  <nav id="nav"><a href="#/shop/Ladies">Ladies</a><a href="#/shop/Men">Men</a><a href="#/shop/Kids">Kids</a><a href="#/shop/Shoes">Shoes</a><a href="#/shop/All">Sale</a></nav>
-  <div class="tools">
-    <input id="q" type="search" placeholder="Search" aria-label="Search">
-    <a href="#/login" id="acct">Sign in</a>
-    <button id="bagBtn">Bag<span class="badge" id="cnt">0</span></button>
-  </div>
-</div></header>
 
-<main id="app"></main>
+<header>
+<div class="wrap bar">
+<a href="#/" class="logo">STYLO</a>
+<nav>
+<a href="#/">Home</a>
+<a href="#/shop">Shop</a>
+<a href="#/orders">My Orders</a>
+</nav>
+<div class="tools">
+<a href="#/login" id="account">Sign in</a>
+<a href="#/cart">Bag (<span id="count">0</span>)</a>
+</div>
+</div>
+</header>
 
-<footer><div class="wrap">
-  <div class="fc">
-    <div><h4>STYLO</h4><p>Everyday fashion for the whole family at honest prices.</p></div>
-    <div><h4>Shop</h4><ul><li>Ladies</li><li>Men</li><li>Kids</li><li>Shoes</li></ul></div>
-    <div><h4>Help</h4><ul><li>Delivery</li><li>Returns</li><li>Size guide</li></ul></div>
-    <div><h4>Contact</h4><ul><li>care@stylo.example</li><li>+91 90000 00000</li></ul></div>
-  </div>
-  <p class="cp">© 2026 STYLO. Demo store for learning.</p>
-</div></footer>
+<main class="wrap" id="app">
+<p>Loading STYLO...</p>
+</main>
 
-<div class="ov" id="ov"></div>
-<aside class="dr" id="dr" aria-label="Shopping bag">
-  <div class="dh"><span>Shopping bag</span><button id="x" aria-label="Close" style="font-size:1.5rem">×</button></div>
-  <div class="ln" id="ln"></div>
-  <div class="df"><div class="row t" style="border:0;margin:0;padding:0 0 12px"><span>Total</span><span id="tot">₹0</span></div>
-  <a href="#/checkout" class="btn dark full" id="go">Checkout</a></div>
-</aside>
-<div class="toast" id="toast" role="status"></div>
+<footer>
+<div class="wrap">
+<h2>STYLO</h2>
+<p>Everyday fashion for the whole family.</p>
+<p class="muted">© 2026 STYLO</p>
+</div>
+</footer>
 
 <script>
-/* Images load from Unsplash (internet needed). If one fails, a placeholder photo is shown. */
-const U=(id,w=700)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=70`;
-const P=[
- {id:1,n:"Basic Cotton T-shirt",c:"Men",p:499,o:799,i:"1521572163474-6864f9cf17ab"},
- {id:2,n:"Oversized Black Tee",c:"Men",p:699,o:999,i:"1583743814966-8936f5b7be1a"},
- {id:3,n:"Linen Blend Dress",c:"Ladies",p:1799,o:2499,i:"1434389677669-e08b4cac3105"},
- {id:4,n:"Regular Fit Shirt",c:"Men",p:999,o:1499,i:"1489987707025-afc232f7ea0f"},
- {id:5,n:"Red Street Sneakers",c:"Shoes",p:2299,o:3299,i:"1542291026-7eec264c27ff"},
- {id:6,n:"Everyday Running Shoes",c:"Shoes",p:1899,o:2599,i:"1491553895911-0055eca6402d"},
- {id:7,n:"Summer Wrap Dress",c:"Ladies",p:1499,o:1999,i:"1445205170230-053b83016050"},
- {id:8,n:"Soft Knit Top",c:"Ladies",p:899,o:1299,i:"1523381210434-271e8be1f52b"},
- {id:9,n:"Denim Jacket",c:"Men",p:2199,o:2999,i:"1441984904996-e0b6ba687e04"},
- {id:10,n:"Canvas Tote Bag",c:"Ladies",p:599,o:899,i:"1512436991641-6745cdb1723f"},
- {id:11,n:"Kids Casual Set",c:"Kids",p:799,o:1199,i:"1503342217505-b0a15ec3261c"},
- {id:12,n:"Kids Cotton Tee Pack",c:"Kids",p:649,o:899,i:"1519238263530-99bdd11df2ea"}
-];
-const $=s=>document.querySelector(s),R=n=>"₹"+n.toLocaleString("en-IN");
-const img=(p,w)=>`<img src="${U(p.i,w)}" alt="${p.n}" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/stylo${p.id}/600/800'">`;
-let cart={},wish={},user=null,query="";
-try{cart=JSON.parse(localStorage.getItem("st-cart"))||{};wish=JSON.parse(localStorage.getItem("st-wish"))||{};user=JSON.parse(localStorage.getItem("st-user"))}catch(e){}
-const store=()=>{try{localStorage.setItem("st-cart",JSON.stringify(cart));localStorage.setItem("st-wish",JSON.stringify(wish))}catch(e){}};
-const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),1800)};
+const API = "/api/";
+const $ = selector => document.querySelector(selector);
 
-const card=p=>`<article class="pc"><a href="#/product/${p.id}"><div class="im">${img(p)}<span class="sale">-${Math.round((1-p.p/p.o)*100)}%</span></div></a>
-<button class="heart" data-w="${p.id}" aria-label="Save to wishlist">${wish[p.id]?"♥":"♡"}</button>
-<h3>${p.n}</h3><div><b>${R(p.p)}</b><s>${R(p.o)}</s></div></article>`;
+let products = [];
+let cart = {items: [], total: 0};
+let user = null;
+let searchText = "";
 
-const views={
- home(){const t=P.filter(p=>[3,1,5,7].includes(p.id));
-  return `<section class="hero"><img src="${U("1445205170230-053b83016050",1600)}" alt="" onerror="this.src='https://picsum.photos/seed/styloh/1600/900'">
-  <div class="txt"><h1>New season, new you</h1><p>Fresh looks for Ladies, Men and Kids. Up to 40% off.</p><a class="btn" href="#/shop/Ladies">Shop Ladies</a><a class="btn" href="#/shop/Men">Shop Men</a></div></section>
-  <div class="wrap"><h2>Shop by category</h2><div class="cats">
-  ${[["Ladies",3],["Men",1],["Kids",11],["Shoes",5]].map(([c,i])=>`<a class="cat" href="#/shop/${c}">${img(P[i-1],600)}<span>${c}</span></a>`).join("")}</div>
-  <h2>Trending now</h2><div class="grid">${t.map(card).join("")}</div></div>`},
- shop(cat){const sort=views.sort||"";let l=P.filter(p=>(cat==="All"||p.c===cat)&&p.n.toLowerCase().includes(query));
-  if(sort==="lo")l.sort((a,b)=>a.p-b.p);if(sort==="hi")l.sort((a,b)=>b.p-a.p);
-  return `<div class="wrap"><div class="crumbs"><a href="#/">Home</a> / ${cat==="All"?"Sale":cat}</div>
-  <div class="top"><h1>${cat==="All"?"Sale":cat} <small style="font-weight:400;color:var(--muted)">(${l.length})</small></h1>
-  <select id="sort" aria-label="Sort"><option value="">Sort: Featured</option><option value="lo"${sort==="lo"?" selected":""}>Price: low to high</option><option value="hi"${sort==="hi"?" selected":""}>Price: high to low</option></select></div>
-  <div class="grid" style="margin-top:22px">${l.length?l.map(card).join(""):"<p>No products found.</p>"}</div></div>`},
- product(id){const p=P.find(x=>x.id==id);if(!p)return views.shop("All");
-  return `<div class="wrap"><div class="crumbs"><a href="#/">Home</a> / <a href="#/shop/${p.c}">${p.c}</a> / ${p.n}</div>
-  <div class="pd"><div class="big">${img(p,1000)}</div><div><h1>${p.n}</h1>
-  <div class="pr"><b>${R(p.p)}</b> <s style="color:var(--muted);font-size:1rem">${R(p.o)}</s></div>
-  <p style="color:var(--muted);margin-bottom:20px">Soft, comfortable fabric with a clean fit. Easy to wear all day and simple to style.</p>
-  <b>Size</b><div class="sizes" id="sizes">${["S","M","L","XL"].map((s,i)=>`<button class="sz" aria-pressed="${i===1}" data-s="${s}">${s}</button>`).join("")}</div>
-  <button class="btn dark full" id="addp" data-id="${p.id}">Add to bag</button>
-  <p style="margin-top:16px;font-size:.88rem;color:var(--muted)">Free returns within 7 days. Cash on delivery available.</p></div></div>
-  <h2>You may also like</h2><div class="grid">${P.filter(x=>x.c===p.c&&x.id!==p.id).slice(0,4).map(card).join("")}</div></div>`},
- login(reg){return `<div class="auth"><h1>${reg?"Create account":"Sign in"}</h1><p style="color:var(--muted)">${reg?"Join to track orders and save favourites.":"Welcome back to STYLO."}</p>
-  <form id="af" novalidate>${reg?`<label for="an">Full name</label><input id="an" autocomplete="name">`:""}
-  <label for="ae">Email</label><input id="ae" type="email" autocomplete="email">
-  <label for="ap">Password</label><input id="ap" type="password" autocomplete="${reg?"new-password":"current-password"}">
-  <p class="msg" id="msg" role="alert"></p><button class="btn dark full">${reg?"Create account":"Sign in"}</button></form>
-  <p style="margin-top:18px;font-size:.9rem">${reg?`Already a member? <a href="#/login" style="text-decoration:underline">Sign in</a>`:`New here? <a href="#/register" style="text-decoration:underline">Create an account</a>`}</p></div>`},
- checkout(){const e=Object.entries(cart);if(!e.length)return `<div class="ok"><h1>Your bag is empty</h1><p style="margin:10px 0 20px">Add something you like first.</p><a class="btn dark" href="#/shop/All">Continue shopping</a></div>`;
-  const t=e.reduce((s,[k,q])=>s+P.find(p=>p.id==k.split("-")[0]).p*q,0),ship=t>=999?0:79;
-  return `<div class="wrap"><h1 style="margin-top:30px">Checkout</h1><div class="co"><form id="of"><label for="on">Full name</label><input id="on" required value="${user?user.name:""}">
-  <label for="op">Mobile</label><input id="op" type="tel" pattern="[0-9]{10}" required placeholder="10 digits">
-  <label for="oa">Address</label><textarea id="oa" rows="3" required></textarea>
-  <label for="oc">City and PIN code</label><input id="oc" required><button class="btn dark full" style="margin-top:20px">Place order (Cash on delivery)</button></form>
-  <div class="sum"><b>Order summary</b>${e.map(([k,q])=>{const p=P.find(x=>x.id==k.split("-")[0]);return `<div class="row"><span>${p.n} (${k.split("-")[1]}) × ${q}</span><span>${R(p.p*q)}</span></div>`}).join("")}
-  <div class="row"><span>Delivery</span><span>${ship?R(ship):"Free"}</span></div><div class="row t"><span>Total</span><span>${R(t+ship)}</span></div></div></div></div>`},
- done(){return `<div class="ok"><h1>Thank you for your order</h1><p style="margin:10px 0 20px">We will confirm it on your mobile number shortly.</p><a class="btn dark" href="#/">Back to home</a></div>`}
-};
-
-function route(){const [,pg,arg]=location.hash.split("/");let h;
- if(pg==="shop")h=views.shop(decodeURIComponent(arg||"All"));else if(pg==="product")h=views.product(arg);
- else if(pg==="login")h=views.login(false);else if(pg==="register")h=views.login(true);
- else if(pg==="checkout")h=views.checkout();else if(pg==="done")h=views.done();else h=views.home();
- $("#app").innerHTML=h;window.scrollTo(0,0);
- document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")===location.hash));
- const so=$("#sort");if(so)so.onchange=e=>{views.sort=e.target.value;route()};
- const af=$("#af");if(af)af.onsubmit=e=>{e.preventDefault();const em=$("#ae").value.trim(),pw=$("#ap").value,nm=$("#an")?$("#an").value.trim():"";
-  if(nm===""&&$("#an"))return $("#msg").textContent="Enter your name.";
-  if(!/^\S+@\S+\.\S+$/.test(em))return $("#msg").textContent="Enter a valid email address.";
-  if(pw.length<6)return $("#msg").textContent="Password must be at least 6 characters.";
-  /* Demo only: connect this to your backend (e.g. Django API) for real authentication. */
-  user={name:nm||em.split("@")[0],email:em};try{localStorage.setItem("st-user",JSON.stringify(user))}catch(x){}
-  head();toast("Signed in as "+user.name);location.hash="#/"};
- const of=$("#of");if(of)of.onsubmit=e=>{e.preventDefault();cart={};store();draw();location.hash="#/done"};
+try {
+    user = JSON.parse(localStorage.getItem("st-user"));
+} catch(e) {
+    user = null;
 }
-function head(){const a=$("#acct");a.textContent=user?"Hi, "+user.name.split(" ")[0]:"Sign in";
- a.href=user?"#/":"#/login";a.onclick=user?(e=>{e.preventDefault();if(confirm("Sign out?")){user=null;try{localStorage.removeItem("st-user")}catch(x){}head()}}):null}
-function draw(){let tot=0,n=0;const e=Object.entries(cart);
- $("#ln").innerHTML=e.length?e.map(([k,q])=>{const [id,s]=k.split("-"),p=P.find(x=>x.id==id);tot+=p.p*q;n+=q;
-  return `<div class="li"><div class="t">${img(p,160)}</div><div><b>${p.n}</b><br>Size ${s}<br><span class="qb"><button data-d="-1" data-k="${k}" aria-label="Less">−</button><span>${q}</span><button data-d="1" data-k="${k}" aria-label="More">+</button></span></div>
-  <div style="text-align:right">${R(p.p*q)}<br><button data-r="${k}">Remove</button></div></div>`}).join(""):"<p style='padding:24px 0;color:var(--muted)'>Your bag is empty.</p>";
- $("#tot").textContent=R(tot);$("#cnt").textContent=n;$("#go").style.display=e.length?"block":"none";store()}
-const bag=o=>{$("#dr").classList.toggle("on",o);$("#ov").classList.toggle("on",o)};
-document.addEventListener("click",e=>{const t=e.target;
- if(t.dataset.w){wish[t.dataset.w]=!wish[t.dataset.w];t.textContent=wish[t.dataset.w]?"♥":"♡";store();return}
- if(t.classList.contains("sz")){document.querySelectorAll(".sz").forEach(b=>b.setAttribute("aria-pressed",b===t));return}
- if(t.id==="addp"){const s=document.querySelector(".sz[aria-pressed=true]").dataset.s,k=t.dataset.id+"-"+s;cart[k]=(cart[k]||0)+1;draw();bag(true);return}
- if(t.dataset.d){cart[t.dataset.k]+=+t.dataset.d;if(cart[t.dataset.k]<=0)delete cart[t.dataset.k];draw()}
- if(t.dataset.r){delete cart[t.dataset.r];draw()}
- if(t.id==="go")bag(false)});
-$("#bagBtn").onclick=()=>bag(true);$("#x").onclick=$("#ov").onclick=()=>bag(false);
-$("#q").oninput=e=>{query=e.target.value.trim().toLowerCase();if(!location.hash.startsWith("#/shop"))location.hash="#/shop/All";else route()};
-document.addEventListener("keydown",e=>{if(e.key==="Escape")bag(false)});
-window.addEventListener("hashchange",route);head();draw();route();
+
+function token() {
+    return localStorage.getItem("st-access");
+}
+
+async function api(endpoint, method="GET", data=null) {
+    const headers = {"Content-Type": "application/json"};
+
+    if (token()) {
+        headers.Authorization = "Bearer " + token();
+    }
+
+    const response = await fetch(API + endpoint, {
+        method,
+        headers,
+        body: data === null ? null : JSON.stringify(data)
+    });
+
+    const result = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+        if (response.status === 401 && token()) {
+            localStorage.removeItem("st-access");
+            localStorage.removeItem("st-refresh");
+        }
+
+        let message = result.detail || "Request failed.";
+
+        if (typeof result === "object" && !result.detail) {
+            message = Object.entries(result)
+                .map(([key, value]) => key + ": " + JSON.stringify(value))
+                .join(" | ");
+        }
+
+        throw new Error(message);
+    }
+
+    return result;
+}
+
+function money(value) {
+    return "₹" + Number(value || 0).toLocaleString("en-IN");
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+    })[char]);
+}
+
+function image(product) {
+    const url = product.image_url;
+    if (!url) return "";
+    return `<img src="${escapeHTML(url)}" alt="${escapeHTML(product.name)}"
+      onerror="this.style.display='none'">`;
+}
+
+function updateHeader() {
+    $("#account").textContent = user
+        ? "Hi, " + (user.name || user.email)
+        : "Sign in";
+
+    $("#count").textContent = (cart.items || [])
+        .reduce((sum, item) => sum + Number(item.quantity), 0);
+}
+
+async function loadProducts() {
+    const result = await api("products/");
+    products = Array.isArray(result) ? result : (result.results || []);
+}
+
+async function loadCart() {
+    if (!token()) {
+        cart = {items: [], total: 0};
+        updateHeader();
+        return;
+    }
+
+    cart = await api("cart/");
+    updateHeader();
+}
+
+function productCard(p) {
+    return `
+    <article class="product">
+        <a href="#/product/${encodeURIComponent(p.slug)}">
+            ${image(p)}
+            <h3>${escapeHTML(p.name)}</h3>
+        </a>
+        <p class="price">${money(p.price)}</p>
+        <p class="muted">Stock: ${p.stock}</p>
+        <button class="red" data-add="${p.id}"
+            ${p.stock < 1 ? "disabled" : ""}>Add to Bag</button>
+    </article>`;
+}
+
+function renderHome() {
+    const list = products.filter(p =>
+        p.name.toLowerCase().includes(searchText.toLowerCase())
+    );
+
+    $("#app").innerHTML = `
+        <h1>Welcome to STYLO</h1>
+        <p>Fresh fashion for everyone.</p>
+        <h2>Our Products</h2>
+        <input id="search" placeholder="Search products..."
+            value="${escapeHTML(searchText)}">
+        <div class="grid" style="margin-top:20px">
+            ${list.length
+                ? list.map(productCard).join("")
+                : "<p>No products found. Add products from Django Admin.</p>"}
+        </div>
+    `;
+
+    $("#search").oninput = event => {
+        searchText = event.target.value;
+        renderHome();
+        const input = $("#search");
+        input.focus();
+        input.setSelectionRange(searchText.length, searchText.length);
+    };
+}
+
+function renderProduct(slug) {
+    const p = products.find(item => item.slug === slug);
+
+    if (!p) {
+        $("#app").innerHTML = "<h2>Product not found.</h2>";
+        return;
+    }
+
+    $("#app").innerHTML = `
+        <h1>${escapeHTML(p.name)}</h1>
+        ${image(p)}
+        <p>${escapeHTML(p.description || "")}</p>
+        <h2>${money(p.price)}</h2>
+        <p>Available stock: ${p.stock}</p>
+        <button class="red" id="addProduct" ${p.stock < 1 ? "disabled" : ""}>
+            Add to Bag
+        </button>
+    `;
+
+    $("#addProduct").onclick = () => addToCart(p.id);
+}
+
+function renderLogin(register=false) {
+    $("#app").innerHTML = `
+    <section class="form">
+        <h1>${register ? "Create Account" : "Sign In"}</h1>
+
+        <form id="authForm">
+            ${register ? `
+            <label>Full Name</label>
+            <input id="fullName" required>
+            ` : ""}
+
+            <label>Email</label>
+            <input id="email" type="email" required>
+
+            <label>Password</label>
+            <input id="password" type="password" minlength="8" required>
+
+            <p class="msg" id="message"></p>
+            <button type="submit">
+                ${register ? "Register" : "Login"}
+            </button>
+        </form>
+
+        <p style="margin-top:15px">
+            ${register
+                ? 'Already registered? <a href="#/login">Login</a>'
+                : 'New user? <a href="#/register">Create account</a>'}
+        </p>
+    </section>`;
+
+    $("#authForm").onsubmit = async event => {
+        event.preventDefault();
+
+        const email = $("#email").value.trim().toLowerCase();
+        const password = $("#password").value;
+        const message = $("#message");
+
+        message.textContent = "Please wait...";
+
+        try {
+            if (register) {
+                const name = $("#fullName").value.trim();
+                const parts = name.split(/\s+/);
+                const first = parts.shift() || "";
+
+                await api("auth/register/", "POST", {
+                    username: email,
+                    email: email,
+                    password: password,
+                    first_name: first,
+                    last_name: parts.join(" ")
+                });
+            }
+
+            const tokens = await api("auth/token/", "POST", {
+                username: email,
+                password: password
+            });
+
+            localStorage.setItem("st-access", tokens.access);
+            localStorage.setItem("st-refresh", tokens.refresh);
+
+            user = {
+                email: email,
+                name: register
+                    ? $("#fullName").value.trim()
+                    : email.split("@")[0]
+            };
+
+            localStorage.setItem("st-user", JSON.stringify(user));
+
+            await loadCart();
+            updateHeader();
+            location.hash = "#/";
+
+        } catch(error) {
+            message.textContent = error.message;
+        }
+    };
+}
+
+async function addToCart(productId) {
+    if (!token()) {
+        alert("Please login before adding products to your bag.");
+        location.hash = "#/login";
+        return;
+    }
+
+    try {
+        cart = await api("cart/", "POST", {
+            product_id: productId,
+            quantity: 1
+        });
+
+        updateHeader();
+        alert("Product added to your bag!");
+    } catch(error) {
+        alert(error.message);
+    }
+}
+
+async function renderCart() {
+    if (!token()) {
+        $("#app").innerHTML =
+            '<h2>Please <a href="#/login">login</a> to view your bag.</h2>';
+        return;
+    }
+
+    try {
+        await loadCart();
+
+        const items = cart.items || [];
+
+        $("#app").innerHTML = `
+            <h1>Your Shopping Bag</h1>
+            ${items.length ? items.map(item => `
+                <div class="cartitem">
+                    <div>
+                        <b>${escapeHTML(item.product.name)}</b>
+                        <p>${money(item.product.price)} × ${item.quantity}</p>
+                        <p>Subtotal: ${money(item.line_total)}</p>
+                    </div>
+                    <div>
+                        <button data-minus="${item.id}" data-quantity="${item.quantity}">−</button>
+                        <button data-plus="${item.id}" data-quantity="${item.quantity}">+</button>
+                        <button data-remove="${item.id}">Remove</button>
+                    </div>
+                </div>
+            `).join("") : "<p>Your bag is empty.</p>"}
+
+            <div class="summary">
+                <h3>Total: ${money(cart.total)}</h3>
+                ${items.length ? '<a class="btn red" href="#/checkout">Proceed to Checkout</a>' : ""}
+            </div>
+        `;
+
+    } catch(error) {
+        $("#app").innerHTML = `<p class="msg">${escapeHTML(error.message)}</p>`;
+    }
+}
+
+async function changeQuantity(id, quantity) {
+    try {
+        cart = await api("cart/items/" + id + "/", "PATCH", {
+            quantity: quantity
+        });
+
+        await renderCart();
+        updateHeader();
+    } catch(error) {
+        alert(error.message);
+    }
+}
+
+async function removeItem(id) {
+    try {
+        await api("cart/items/" + id + "/", "DELETE");
+        await renderCart();
+        updateHeader();
+    } catch(error) {
+        alert(error.message);
+    }
+}
+
+function renderCheckout() {
+    if (!token()) {
+        location.hash = "#/login";
+        return;
+    }
+
+    $("#app").innerHTML = `
+        <h1>Checkout</h1>
+        <form id="checkoutForm" class="form">
+            <label>Full Name</label>
+            <input id="fullName" required value="${escapeHTML(user?.name || "")}">
+
+            <label>Mobile Number</label>
+            <input id="phone" type="tel" pattern="[0-9+ -]{10,20}" required>
+
+            <label>Address</label>
+            <textarea id="address" required></textarea>
+
+            <label>City</label>
+            <input id="city" required>
+
+            <label>PIN Code</label>
+            <input id="postal" maxlength="12" required>
+
+            <p class="msg" id="checkoutMessage"></p>
+            <button type="submit">Place Order</button>
+        </form>
+    `;
+
+    $("#checkoutForm").onsubmit = async event => {
+        event.preventDefault();
+
+        const message = $("#checkoutMessage");
+        message.textContent = "Placing your order...";
+
+        try {
+            const order = await api("checkout/", "POST", {
+                full_name: $("#fullName").value.trim(),
+                phone: $("#phone").value.trim(),
+                address: $("#address").value.trim(),
+                city: $("#city").value.trim(),
+                postal_code: $("#postal").value.trim()
+            });
+
+            await loadCart();
+            alert("Your order #" + order.id + " has been placed!");
+            location.hash = "#/orders";
+
+        } catch(error) {
+            message.textContent = error.message;
+        }
+    };
+}
+
+async function renderOrders() {
+    if (!token()) {
+        $("#app").innerHTML =
+            '<h2>Please <a href="#/login">login</a> to see your orders.</h2>';
+        return;
+    }
+
+    try {
+        const result = await api("orders/");
+        const orders = Array.isArray(result) ? result : (result.results || []);
+
+        $("#app").innerHTML = `
+            <h1>My Orders</h1>
+            ${orders.length ? orders.map(order => `
+                <div class="summary">
+                    <h3>Order #${order.id}</h3>
+                    <p>Status: ${escapeHTML(order.status)}</p>
+                    <p>Total: ${money(order.total_amount)}</p>
+                    <p>Date: ${escapeHTML(order.created_at)}</p>
+                    ${(order.items || []).map(item => `
+                        <p>${escapeHTML(item.product_name)} × ${item.quantity}</p>
+                    `).join("")}
+                </div>
+            `).join("") : "<p>You have not placed any orders yet.</p>"}
+        `;
+
+    } catch(error) {
+        $("#app").innerHTML = `<p class="msg">${escapeHTML(error.message)}</p>`;
+    }
+}
+
+async function route() {
+    const parts = location.hash.replace(/^#\/?/, "").split("/");
+    const page = parts[0] || "home";
+
+    try {
+        if (!products.length) {
+            await loadProducts();
+        }
+
+        if (page === "register") {
+            renderLogin(true);
+        } else if (page === "login") {
+            renderLogin(false);
+        } else if (page === "product") {
+            renderProduct(decodeURIComponent(parts[1] || ""));
+        } else if (page === "cart") {
+            await renderCart();
+        } else if (page === "checkout") {
+            renderCheckout();
+        } else if (page === "orders") {
+            await renderOrders();
+        } else {
+            renderHome();
+        }
+    } catch(error) {
+        $("#app").innerHTML = `
+            <h2>Unable to load the store</h2>
+            <p class="msg">${escapeHTML(error.message)}</p>
+            <p>Check that the API server is running and products exist.</p>
+            <button onclick="location.reload()">Try Again</button>
+        `;
+    }
+
+    updateHeader();
+}
+
+document.addEventListener("click", event => {
+    const target = event.target;
+
+    if (target.dataset.add) {
+        addToCart(Number(target.dataset.add));
+    }
+
+    if (target.dataset.plus) {
+        changeQuantity(
+            Number(target.dataset.plus),
+            Number(target.dataset.quantity) + 1
+        );
+    }
+
+    if (target.dataset.minus) {
+        changeQuantity(
+            Number(target.dataset.minus),
+            Number(target.dataset.quantity) - 1
+        );
+    }
+
+    if (target.dataset.remove) {
+        removeItem(Number(target.dataset.remove));
+    }
+});
+
+$("#account").addEventListener("click", event => {
+    if (user && token()) {
+        event.preventDefault();
+
+        if (confirm("Do you want to sign out?")) {
+            localStorage.removeItem("st-access");
+            localStorage.removeItem("st-refresh");
+            localStorage.removeItem("st-user");
+            user = null;
+            cart = {items: [], total: 0};
+            updateHeader();
+            location.hash = "#/";
+        }
+    }
+});
+
+window.addEventListener("hashchange", route);
+
+(async function start() {
+    try {
+        if (token()) {
+            await loadCart();
+        }
+    } catch(error) {
+        cart = {items: [], total: 0};
+    }
+
+    updateHeader();
+    await route();
+})();
 </script>
 </body>
 </html>
