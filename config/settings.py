@@ -25,7 +25,6 @@ ALLOWED_HOSTS = os.getenv(
     "django-ecommerce-api-14.onrender.com,localhost,127.0.0.1"
 ).split(",")
 
-
 CSRF_TRUSTED_ORIGINS = [
     'https://django-ecommerce-api-14.onrender.com',
 ]
@@ -227,3 +226,9 @@ if not DEBUG:
     )
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
+
+STATIC_URL = "static/"
+
+STATICFILES_DIRS = [
+    BASE_DIR / "static",
+]

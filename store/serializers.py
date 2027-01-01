@@ -2,7 +2,14 @@ from django.contrib.auth import get_user_model
 from django.db import transaction
 from rest_framework import serializers
 
-from .models import Category, Product, Cart, CartItem, Order, OrderItem
+from .models import (
+    Category,
+    Product,
+    Cart,
+    CartItem,
+    Order,
+    OrderItem,
+)
 
 User = get_user_model()
 
@@ -13,8 +20,12 @@ class RegisterSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
         fields = (
-            "id", "username", "email", "password",
-            "first_name", "last_name",
+            "id",
+            "username",
+            "email",
+            "password",
+            "first_name",
+            "last_name",
         )
         read_only_fields = ("id",)
 
@@ -31,32 +42,55 @@ class CategorySerializer(serializers.ModelSerializer):
 
 
 class ProductSerializer(serializers.ModelSerializer):
-    category_name = serializers.CharField(source="category.name", read_only=True)
+    category_name = serializers.CharField(
+        source="category.name",
+        read_only=True
+    )
 
     class Meta:
         model = Product
         fields = (
-            "id", "category", "category_name", "name", "slug",
-            "description", "sku", "price", "stock", "image_url",
-            "is_active", "created_at",
+            "id",
+            "category",
+            "category_name",
+            "name",
+            "slug",
+            "description",
+            "sku",
+            "price",
+            "stock",
+            "image_url",
+            "image_urls",
+            "is_active",
+            "created_at",
         )
         read_only_fields = ("id", "created_at")
 
 
 class CartItemSerializer(serializers.ModelSerializer):
     product = ProductSerializer(read_only=True)
+
     product_id = serializers.PrimaryKeyRelatedField(
         queryset=Product.objects.filter(is_active=True),
         source="product",
         write_only=True,
     )
+
     line_total = serializers.DecimalField(
-        max_digits=12, decimal_places=2, read_only=True
+        max_digits=12,
+        decimal_places=2,
+        read_only=True
     )
 
     class Meta:
         model = CartItem
-        fields = ("id", "product", "product_id", "quantity", "line_total")
+        fields = (
+            "id",
+            "product",
+            "product_id",
+            "quantity",
+            "line_total",
+        )
 
 
 class CartSerializer(serializers.ModelSerializer):
@@ -68,19 +102,28 @@ class CartSerializer(serializers.ModelSerializer):
         fields = ("id", "items", "total", "updated_at")
 
     def get_total(self, obj):
-        return sum(item.line_total for item in obj.items.select_related("product"))
+        return sum(
+            item.line_total
+            for item in obj.items.select_related("product")
+        )
 
 
 class OrderItemSerializer(serializers.ModelSerializer):
     line_total = serializers.DecimalField(
-        max_digits=12, decimal_places=2, read_only=True
+        max_digits=12,
+        decimal_places=2,
+        read_only=True
     )
 
     class Meta:
         model = OrderItem
         fields = (
-            "id", "product", "product_name", "unit_price",
-            "quantity", "line_total",
+            "id",
+            "product",
+            "product_name",
+            "unit_price",
+            "quantity",
+            "line_total",
         )
 
 
@@ -90,8 +133,16 @@ class OrderSerializer(serializers.ModelSerializer):
     class Meta:
         model = Order
         fields = (
-            "id", "full_name", "phone", "address", "city",
-            "postal_code", "status", "total_amount", "items", "created_at",
+            "id",
+            "full_name",
+            "phone",
+            "address",
+            "city",
+            "postal_code",
+            "status",
+            "total_amount",
+            "items",
+            "created_at",
         )
 
 
@@ -107,18 +158,31 @@ class CheckoutSerializer(serializers.Serializer):
 
         with transaction.atomic():
             cart = Cart.objects.select_for_update().get(user=user)
-            cart_items = list(cart.items.select_related("product"))
+
+            cart_items = list(
+                cart.items.select_related("product")
+            )
 
             if not cart_items:
-                raise serializers.ValidationError("Your cart is empty.")
+                raise serializers.ValidationError(
+                    "Your cart is empty."
+                )
 
             total = 0
+
             for item in cart_items:
-                product = Product.objects.select_for_update().get(pk=item.product_id)
-                if not product.is_active or product.stock < item.quantity:
+                product = Product.objects.select_for_update().get(
+                    pk=item.product_id
+                )
+
+                if (
+                    not product.is_active
+                    or product.stock < item.quantity
+                ):
                     raise serializers.ValidationError(
                         f"Insufficient stock for {product.name}."
                     )
+
                 total += product.price * item.quantity
 
             order = Order.objects.create(
@@ -128,7 +192,10 @@ class CheckoutSerializer(serializers.Serializer):
             )
 
             for item in cart_items:
-                product = Product.objects.select_for_update().get(pk=item.product_id)
+                product = Product.objects.select_for_update().get(
+                    pk=item.product_id
+                )
+
                 product.stock -= item.quantity
                 product.save(update_fields=["stock"])
 

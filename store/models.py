@@ -19,7 +19,9 @@ class Category(models.Model):
 
 class Product(models.Model):
     category = models.ForeignKey(
-        Category, on_delete=models.PROTECT, related_name="products"
+        Category,
+        on_delete=models.PROTECT,
+        related_name="products"
     )
     name = models.CharField(max_length=200)
     slug = models.SlugField(unique=True, blank=True)
@@ -27,7 +29,13 @@ class Product(models.Model):
     sku = models.CharField(max_length=50, unique=True)
     price = models.DecimalField(max_digits=10, decimal_places=2)
     stock = models.PositiveIntegerField(default=0)
+
+    # Main product photo
     image_url = models.URLField(max_length=500, blank=True)
+
+    # Additional photos: front, back, side
+    image_urls = models.JSONField(default=list, blank=True)
+
     is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
@@ -54,7 +62,9 @@ class Cart(models.Model):
 
 class CartItem(models.Model):
     cart = models.ForeignKey(
-        Cart, on_delete=models.CASCADE, related_name="items"
+        Cart,
+        on_delete=models.CASCADE,
+        related_name="items"
     )
     product = models.ForeignKey(Product, on_delete=models.CASCADE)
     quantity = models.PositiveIntegerField(default=1)
@@ -100,10 +110,15 @@ class Order(models.Model):
 
 class OrderItem(models.Model):
     order = models.ForeignKey(
-        Order, on_delete=models.CASCADE, related_name="items"
+        Order,
+        on_delete=models.CASCADE,
+        related_name="items"
     )
     product = models.ForeignKey(
-        Product, on_delete=models.SET_NULL, null=True, blank=True
+        Product,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True
     )
     product_name = models.CharField(max_length=200)
     unit_price = models.DecimalField(max_digits=10, decimal_places=2)
@@ -184,7 +199,9 @@ class VisitorEvent(models.Model):
     )
 
     session_key = models.CharField(
-        max_length=100, blank=True, db_index=True
+        max_length=100,
+        blank=True,
+        db_index=True
     )
     page_path = models.CharField(max_length=500, blank=True)
     metadata = models.JSONField(default=dict, blank=True)
