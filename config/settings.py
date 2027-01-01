@@ -19,13 +19,15 @@ SECRET_KEY = os.getenv(
 
 DEBUG = os.getenv("DEBUG", "False").lower() == "true"
 
-
 ALLOWED_HOSTS = [
     "djangoecommerceapi-production.up.railway.app",
     "localhost",
     "127.0.0.1",
 ]
 
+CSRF_TRUSTED_ORIGINS = [
+    "https://djangoecommerceapi-production.up.railway.app",
+]
 
 # APPLICATIONS
 
