@@ -1,0 +1,627 @@
+[
+{
+  "model": "store.category",
+  "pk": 1,
+  "fields": {
+    "name": "Mens",
+    "slug": "mens",
+    "description": ""
+  }
+},
+{
+  "model": "store.category",
+  "pk": 2,
+  "fields": {
+    "name": "Women",
+    "slug": "women",
+    "description": ""
+  }
+},
+{
+  "model": "store.category",
+  "pk": 3,
+  "fields": {
+    "name": "Kids",
+    "slug": "kids",
+    "description": ""
+  }
+},
+{
+  "model": "store.category",
+  "pk": 4,
+  "fields": {
+    "name": "Gents",
+    "slug": "gents",
+    "description": ""
+  }
+},
+{
+  "model": "store.category",
+  "pk": 5,
+  "fields": {
+    "name": "Ladies",
+    "slug": "ladies",
+    "description": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 1,
+  "fields": {
+    "category": 4,
+    "name": "Men T-Shirt",
+    "slug": "classic-t-shirt",
+    "description": "Men T-Shirt - STYLO Clothing Collection",
+    "sku": "MEN001",
+    "price": "399.00",
+    "stock": 30,
+    "image_url": "http://127.0.0.1:8000/static/images/men-t-shirt-front.jpg",
+    "image_urls": [
+      "http://127.0.0.1:8000/static/images/men-t-shirt-front.jpg-front.jpg",
+      "http://127.0.0.1:8000/static/images/men-t-shirt-front.jpg-back.jpg",
+      "http://127.0.0.1:8000/static/images/men-t-shirt-front.jpg-side.jpg"
+    ],
+    "is_active": true,
+    "created_at": "2026-12-27T18:48:18.312Z"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 2,
+  "fields": {
+    "category": 4,
+    "name": "Men Shirt",
+    "slug": "casual-shirt",
+    "description": "Men Shirt - STYLO Clothing Collection",
+    "sku": "MEN002",
+    "price": "699.00",
+    "stock": 25,
+    "image_url": "http://127.0.0.1:8000/static/images/men-shirt-front.jpg",
+    "image_urls": [
+      "http://127.0.0.1:8000/static/images/men-shirt-front.jpg-front.jpg",
+      "http://127.0.0.1:8000/static/images/men-shirt-front.jpg-back.jpg",
+      "http://127.0.0.1:8000/static/images/men-shirt-front.jpg-side.jpg"
+    ],
+    "is_active": true,
+    "created_at": "2026-12-27T18:48:18.331Z"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 3,
+  "fields": {
+    "category": 4,
+    "name": "Men Jeans",
+    "slug": "blue-denim-jeans",
+    "description": "Men Jeans - STYLO Clothing Collection",
+    "sku": "MEN003",
+    "price": "999.00",
+    "stock": 20,
+    "image_url": "http://127.0.0.1:8000/static/images/men-jeans-front.jpg",
+    "image_urls": [
+      "http://127.0.0.1:8000/static/images/men-jeans-front.jpg-front.jpg",
+      "http://127.0.0.1:8000/static/images/men-jeans-front.jpg-back.jpg",
+      "http://127.0.0.1:8000/static/images/men-jeans-front.jpg-side.jpg"
+    ],
+    "is_active": true,
+    "created_at": "2026-12-27T18:48:18.351Z"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 4,
+  "fields": {
+    "category": 4,
+    "name": "Men Hoodie",
+    "slug": "cotton-hoodie",
+    "description": "Men Hoodie - STYLO Clothing Collection",
+    "sku": "MEN004",
+    "price": "899.00",
+    "stock": 15,
+    "image_url": "http://127.0.0.1:8000/static/images/men-hoodie-front.jpg",
+    "image_urls": [
+      "http://127.0.0.1:8000/static/images/men-hoodie-front.jpg-front.jpg",
+      "http://127.0.0.1:8000/static/images/men-hoodie-front.jpg-back.jpg",
+      "http://127.0.0.1:8000/static/images/men-hoodie-front.jpg-side.jpg"
+    ],
+    "is_active": true,
+    "created_at": "2026-12-27T18:48:18.374Z"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 5,
+  "fields": {
+    "category": 4,
+    "name": "Men Jacket",
+    "slug": "formal-shirt",
+    "description": "Men Jacket - STYLO Clothing Collection",
+    "sku": "MEN005",
+    "price": "1499.00",
+    "stock": 10,
+    "image_url": "http://127.0.0.1:8000/static/images/men-jacket-front.jpg",
+    "image_urls": [
+      "http://127.0.0.1:8000/static/images/\tmen-jacket-front.jpg-front.jpg",
+      "http://127.0.0.1:8000/static/images/\tmen-jacket-front.jpg-back.jpg",
+      "http://127.0.0.1:8000/static/images/\tmen-jacket-front.jpg-side.jpg"
+    ],
+    "is_active": true,
+    "created_at": "2026-12-27T18:48:18.393Z"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 6,
+  "fields": {
+    "category": 4,
+    "name": "Men Track Pant",
+    "slug": "track-pants",
+    "description": "Men Track Pant - STYLO Clothing Collection",
+    "sku": "MEN006",
+    "price": "599.00",
+    "stock": 20,
+    "image_url": "http://127.0.0.1:8000/static/images/men-track-pant-front.jpg",
+    "image_urls": [
+      "http://127.0.0.1:8000/static/images/\tmen-track-pant-front.jpg-front.jpg",
+      "http://127.0.0.1:8000/static/images/\tmen-track-pant-front.jpg-back.jpg",
+      "http://127.0.0.1:8000/static/images/\tmen-track-pant-front.jpg-side.jpg"
+    ],
+    "is_active": true,
+    "created_at": "2026-12-27T18:48:18.413Z"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 7,
+  "fields": {
+    "category": 2,
+    "name": "Cotton Kurti",
+    "slug": "cotton-kurti",
+    "description": "Cotton Kurti - Quality clothing from STYLO.",
+    "sku": "WOM001",
+    "price": "799.00",
+    "stock": 25,
+    "image_url": "http://127.0.0.1:8000/static/images/cotton-kurti-front.jpg",
+    "image_urls": [
+      "http://127.0.0.1:8000/static/images/cotton-kurti-front.jpg-front.jpg",
+      "http://127.0.0.1:8000/static/images/cotton-kurti-front.jpg-back.jpg",
+      "http://127.0.0.1:8000/static/images/cotton-kurti-front.jpg-side.jpg"
+    ],
+    "is_active": true,
+    "created_at": "2026-12-27T18:48:18.432Z"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 8,
+  "fields": {
+    "category": 2,
+    "name": "Designer Dress",
+    "slug": "designer-dress",
+    "description": "Designer Dress - Quality clothing from STYLO.",
+    "sku": "WOM002",
+    "price": "899.00",
+    "stock": 13,
+    "image_url": "http://127.0.0.1:8000/static/images/designer-dress-front.jpg",
+    "image_urls": [
+      "http://127.0.0.1:8000/static/images/designer-dress-front.jpg-front.jpg",
+      "http://127.0.0.1:8000/static/images/designer-dress-front.jpg-back.jpg",
+      "http://127.0.0.1:8000/static/images/designer-dress-front.jpg-side.jpg"
+    ],
+    "is_active": true,
+    "created_at": "2026-12-27T18:48:18.451Z"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 9,
+  "fields": {
+    "category": 2,
+    "name": "Women Jeans",
+    "slug": "women-jeans",
+    "description": "Women Jeans - Quality clothing from STYLO.",
+    "sku": "WOM003",
+    "price": "999.00",
+    "stock": 20,
+    "image_url": "http://127.0.0.1:8000/static/images/women-jeans-front.jpg",
+    "image_urls": [
+      "http://127.0.0.1:8000/static/images/women-jeans-front.jpg-front.jpg",
+      "http://127.0.0.1:8000/static/images/women-jeans-front.jpg-back.jpg",
+      "http://127.0.0.1:8000/static/images/women-jeans-front.jpg-side.jpg"
+    ],
+    "is_active": true,
+    "created_at": "2026-12-27T18:48:18.471Z"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 10,
+  "fields": {
+    "category": 2,
+    "name": "Cotton Leggings",
+    "slug": "cotton-leggings",
+    "description": "Cotton Leggings - Quality clothing from STYLO.",
+    "sku": "WOM004",
+    "price": "399.00",
+    "stock": 30,
+    "image_url": "http://127.0.0.1:8000/static/images/cotton-leggings-front.jpg",
+    "image_urls": [
+      "http://127.0.0.1:8000/static/images/cotton-leggings-front.jpg-front.jpg",
+      "http://127.0.0.1:8000/static/images/cotton-leggings-front.jpg-back.jpg",
+      "http://127.0.0.1:8000/static/images/cotton-leggings-front.jpg-side.jpg"
+    ],
+    "is_active": true,
+    "created_at": "2026-12-27T18:48:18.492Z"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 11,
+  "fields": {
+    "category": 2,
+    "name": "Printed Top",
+    "slug": "printed-top",
+    "description": "Printed Top - Quality clothing from STYLO.",
+    "sku": "WOM005",
+    "price": "499.00",
+    "stock": 25,
+    "image_url": "http://127.0.0.1:8000/static/images/printed-top-front.jpg",
+    "image_urls": [
+      "http://127.0.0.1:8000/static/images/printed-top-front.jpg-front.jpg",
+      "http://127.0.0.1:8000/static/images/printed-top-front.jpg-back.jpg",
+      "http://127.0.0.1:8000/static/images/printed-top-front.jpg-side.jpg"
+    ],
+    "is_active": true,
+    "created_at": "2026-12-27T18:48:18.513Z"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 12,
+  "fields": {
+    "category": 2,
+    "name": "Ethnic Suit",
+    "slug": "ethnic-suit",
+    "description": "Ethnic Suit - Quality clothing from STYLO.",
+    "sku": "WOM006",
+    "price": "1299.00",
+    "stock": 10,
+    "image_url": "http://127.0.0.1:8000/static/images/ethnic-suit-front.jpg",
+    "image_urls": [
+      "http://127.0.0.1:8000/static/images/ethnic-suit-front.jpg-front.jpg",
+      "http://127.0.0.1:8000/static/images/ethnic-suit-front.jpg-back.jpg",
+      "http://127.0.0.1:8000/static/images/ethnic-suit-front.jpg-side.jpg"
+    ],
+    "is_active": true,
+    "created_at": "2026-12-27T18:48:18.533Z"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 13,
+  "fields": {
+    "category": 3,
+    "name": "Kids T-Shirt",
+    "slug": "kids-t-shirt",
+    "description": "Kids T-Shirt - STYLO Clothing Collection",
+    "sku": "KID001",
+    "price": "299.00",
+    "stock": 30,
+    "image_url": "http://127.0.0.1:8000/static/images/kids-t-shirt-front.jpg",
+    "image_urls": [
+      "http://127.0.0.1:8000/static/images/kids-t-shirt-front.jpg-front.jpg",
+      "http://127.0.0.1:8000/static/images/kids-t-shirt-front.jpg-back.jpg",
+      "http://127.0.0.1:8000/static/images/kids-t-shirt-front.jpg-side.jpg"
+    ],
+    "is_active": true,
+    "created_at": "2026-12-27T18:48:18.551Z"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 14,
+  "fields": {
+    "category": 3,
+    "name": "Kids Jeans",
+    "slug": "kids-jeans",
+    "description": "Kids Jeans - STYLO Clothing Collection",
+    "sku": "KID002",
+    "price": "499.00",
+    "stock": 20,
+    "image_url": "http://127.0.0.1:8000/static/images/kids-jeans-front.jpg",
+    "image_urls": [
+      "http://127.0.0.1:8000/static/images/kids-jeans-front.jpg-front.jpg",
+      "http://127.0.0.1:8000/static/images/kids-jeans-front.jpg-back.jpg",
+      "http://127.0.0.1:8000/static/images/kids-jeans-front.jpg-side.jpg"
+    ],
+    "is_active": true,
+    "created_at": "2026-12-27T18:48:18.570Z"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 15,
+  "fields": {
+    "category": 3,
+    "name": "Kids Shirt",
+    "slug": "kids-shirt",
+    "description": "Kids Shirt - STYLO Clothing Collection",
+    "sku": "KID003",
+    "price": "399.00",
+    "stock": 25,
+    "image_url": "http://127.0.0.1:8000/static/images/kids-shirt-front.jpg",
+    "image_urls": [
+      "http://127.0.0.1:8000/static/images/kids-shirt-front.jpg-front.jpg",
+      "http://127.0.0.1:8000/static/images/kids-shirt-front.jpg-back.jpg",
+      "http://127.0.0.1:8000/static/images/kids-shirt-front.jpg-side.jpg"
+    ],
+    "is_active": true,
+    "created_at": "2026-12-27T18:48:18.587Z"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 16,
+  "fields": {
+    "category": 3,
+    "name": "Kids Frock",
+    "slug": "kids-frock",
+    "description": "Kids Frock - STYLO Clothing Collection",
+    "sku": "KID004",
+    "price": "599.00",
+    "stock": 20,
+    "image_url": "http://127.0.0.1:8000/static/images/kids-frock-front.jpg",
+    "image_urls": [
+      "http://127.0.0.1:8000/static/images/kids-frock-front.jpg-front.jpg",
+      "http://127.0.0.1:8000/static/images/kids-frock-front.jpg-back.jpg",
+      "http://127.0.0.1:8000/static/images/kids-frock-front.jpg-side.jpg"
+    ],
+    "is_active": true,
+    "created_at": "2026-12-27T18:48:18.601Z"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 17,
+  "fields": {
+    "category": 3,
+    "name": "Kids Hoodie",
+    "slug": "kids-hoodie",
+    "description": "Kids Hoodie - STYLO Clothing Collection",
+    "sku": "KID005",
+    "price": "699.00",
+    "stock": 15,
+    "image_url": "http://127.0.0.1:8000/static/images/kids-hoodie-front.jpg",
+    "image_urls": [
+      "http://127.0.0.1:8000/static/images/kids-hoodie-front.jpg-front.jpg",
+      "http://127.0.0.1:8000/static/images/kids-hoodie-front.jpg-back.jpg",
+      "http://127.0.0.1:8000/static/images/kids-hoodie-front.jpg-side.jpg"
+    ],
+    "is_active": true,
+    "created_at": "2026-12-27T18:48:18.618Z"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 18,
+  "fields": {
+    "category": 3,
+    "name": "Kids Shorts",
+    "slug": "kids-shorts",
+    "description": "Kids Shorts - STYLO Clothing Collection",
+    "sku": "KID006",
+    "price": "249.00",
+    "stock": 30,
+    "image_url": "http://127.0.0.1:8000/static/images/kids-shorts-front.jpg",
+    "image_urls": [
+      "http://127.0.0.1:8000/static/images/kids-shorts-front.jpg-front.jpg",
+      "http://127.0.0.1:8000/static/images/kids-shorts-front.jpg-back.jpg",
+      "http://127.0.0.1:8000/static/images/kids-shorts-front.jpg-side.jpg"
+    ],
+    "is_active": true,
+    "created_at": "2026-12-27T18:48:18.637Z"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 19,
+  "fields": {
+    "category": 4,
+    "name": "Men Kurta",
+    "slug": "men-kurta",
+    "description": "Men Kurta - STYLO Clothing Collection",
+    "sku": "MEN007",
+    "price": "799.00",
+    "stock": 15,
+    "image_url": "http://127.0.0.1:8000/static/images/men-kurta-front.jpg",
+    "image_urls": [
+      "http://127.0.0.1:8000/static/images/men-kurta-front.jpg-front.jpg",
+      "http://127.0.0.1:8000/static/images/men-kurta-front.jpg-back.jpg",
+      "http://127.0.0.1:8000/static/images/men-kurta-front.jpg-side.jpg"
+    ],
+    "is_active": true,
+    "created_at": "2026-12-27T18:51:35.749Z"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 20,
+  "fields": {
+    "category": 5,
+    "name": "Ladies Kurti",
+    "slug": "ladies-kurti",
+    "description": "Ladies Kurti - STYLO Clothing Collection",
+    "sku": "LAD001",
+    "price": "799.00",
+    "stock": 25,
+    "image_url": "http://127.0.0.1:8000/static/images/ladies-kurti-front.jpg",
+    "image_urls": [
+      "http://127.0.0.1:8000/static/images/ladies-kurti-front.jpg-front.jpg",
+      "http://127.0.0.1:8000/static/images/ladies-kurti-front.jpg-back.jpg",
+      "http://127.0.0.1:8000/static/images/ladies-kurti-front.jpg-side.jpg"
+    ],
+    "is_active": true,
+    "created_at": "2026-12-27T18:51:35.763Z"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 21,
+  "fields": {
+    "category": 5,
+    "name": "Ladies Dress",
+    "slug": "ladies-dress",
+    "description": "Ladies Dress - STYLO Clothing Collection",
+    "sku": "LAD002",
+    "price": "999.00",
+    "stock": 20,
+    "image_url": "http://127.0.0.1:8000/static/images/ladies-dress-front.jpg",
+    "image_urls": [
+      "http://127.0.0.1:8000/static/images/ladies-dress-front.jpg-front.jpg",
+      "http://127.0.0.1:8000/static/images/ladies-dress-front.jpg-back.jpg",
+      "http://127.0.0.1:8000/static/images/ladies-dress-front.jpg-side.jpg"
+    ],
+    "is_active": true,
+    "created_at": "2026-12-27T18:51:35.782Z"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 22,
+  "fields": {
+    "category": 5,
+    "name": "Ladies Top",
+    "slug": "ladies-top",
+    "description": "Ladies Top - STYLO Clothing Collection",
+    "sku": "LAD003",
+    "price": "499.00",
+    "stock": 30,
+    "image_url": "http://127.0.0.1:8000/static/images/ladies-top-front.jpg",
+    "image_urls": [
+      "http://127.0.0.1:8000/static/images/ladies-top-front.jpg-front.jpg",
+      "http://127.0.0.1:8000/static/images/ladies-top-front.jpg-back.jpg",
+      "http://127.0.0.1:8000/static/images/ladies-top-front.jpg-side.jpg"
+    ],
+    "is_active": true,
+    "created_at": "2026-12-27T18:51:35.798Z"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 23,
+  "fields": {
+    "category": 5,
+    "name": "Ladies Jeans",
+    "slug": "ladies-jeans",
+    "description": "Ladies Jeans - STYLO Clothing Collection",
+    "sku": "LAD004",
+    "price": "899.00",
+    "stock": 20,
+    "image_url": "http://127.0.0.1:8000/static/images/ladies-jeans-front.jpg",
+    "image_urls": [
+      "http://127.0.0.1:8000/static/images/ladies-jeans-front.jpg-front.jpg",
+      "http://127.0.0.1:8000/static/images/ladies-jeans-front.jpg-back.jpg",
+      "http://127.0.0.1:8000/static/images/ladies-jeans-front.jpg-side.jpg"
+    ],
+    "is_active": true,
+    "created_at": "2026-12-27T18:51:35.817Z"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 24,
+  "fields": {
+    "category": 5,
+    "name": "Ladies Saree",
+    "slug": "ladies-saree",
+    "description": "Ladies Saree - STYLO Clothing Collection",
+    "sku": "LAD005",
+    "price": "1299.00",
+    "stock": 15,
+    "image_url": "http://127.0.0.1:8000/static/images/ladies-saree-front.jpg",
+    "image_urls": [
+      "http://127.0.0.1:8000/static/images/ladies-saree-front.jpg-front.jpg",
+      "http://127.0.0.1:8000/static/images/ladies-saree-front.jpg-back.jpg",
+      "http://127.0.0.1:8000/static/images/ladies-saree-front.jpg-side.jpg"
+    ],
+    "is_active": true,
+    "created_at": "2026-12-27T18:51:35.840Z"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 25,
+  "fields": {
+    "category": 5,
+    "name": "Ladies Leggings",
+    "slug": "ladies-leggings",
+    "description": "Ladies Leggings - STYLO Clothing Collection",
+    "sku": "LAD006",
+    "price": "399.00",
+    "stock": 30,
+    "image_url": "http://127.0.0.1:8000/static/images/ladies-leggings-front.jpg",
+    "image_urls": [
+      "http://127.0.0.1:8000/static/images/ladies-leggings-front.jpg-front.jpg",
+      "http://127.0.0.1:8000/static/images/ladies-leggings-front.jpg-back.jpg",
+      "http://127.0.0.1:8000/static/images/ladies-leggings-front.jpg-side.jpg"
+    ],
+    "is_active": true,
+    "created_at": "2026-12-27T18:51:35.865Z"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 26,
+  "fields": {
+    "category": 5,
+    "name": "Ladies Suit",
+    "slug": "ladies-suit",
+    "description": "Ladies Suit - STYLO Clothing Collection",
+    "sku": "LAD007",
+    "price": "1499.00",
+    "stock": 10,
+    "image_url": "http://127.0.0.1:8000/static/images/ladies-suit-front.jpg",
+    "image_urls": [
+      "http://127.0.0.1:8000/static/images/ladies-suit-front.jpg-front.jpg",
+      "http://127.0.0.1:8000/static/images/ladies-suit-front.jpg-back.jpg",
+      "http://127.0.0.1:8000/static/images/ladies-suit-front.jpg-side.jpg"
+    ],
+    "is_active": true,
+    "created_at": "2026-12-27T18:51:35.887Z"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 27,
+  "fields": {
+    "category": 3,
+    "name": "Kids Jacket",
+    "slug": "kids-jacket",
+    "description": "Kids Jacket - STYLO Clothing Collection",
+    "sku": "KID007",
+    "price": "899.00",
+    "stock": 10,
+    "image_url": "http://127.0.0.1:8000/static/images/kids-jacket-front.jpg",
+    "image_urls": [],
+    "is_active": true,
+    "created_at": "2026-12-27T18:51:36.013Z"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 28,
+  "fields": {
+    "category": 3,
+    "name": "Demo Kids Hoodie",
+    "slug": "demo-kids-hoodie",
+    "description": "Comfortable kids hoodie",
+    "sku": "DEMO-DEMOKIDSHOODIE",
+    "price": "699.00",
+    "stock": 20,
+    "image_url": "http://127.0.0.1:8000/static/images/Demo-kids-jacket-front.jpg",
+    "image_urls": [],
+    "is_active": true,
+    "created_at": "2026-12-28T16:10:40.176Z"
+  }
+}
+]
