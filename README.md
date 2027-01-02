@@ -4,7 +4,7 @@ A Django-based E-Commerce API project built using Python, Django REST Framework 
 
 ## 🌐 Live Demo
 
-**Live Project:** djangoecommerceapi-production.up.railway.app
+**Live Project:** https://djangoecommerceapi-production.up.railway.app
 
 ## 🚀 Technologies Used
 
